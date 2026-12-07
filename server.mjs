@@ -660,8 +660,13 @@ export async function createArtVintServer({ database = ':memory:', sendReset, se
         const calculated = await derive(body.password, member?.salt || 'artvint-login-placeholder', 64);
         if (!member || (handle && handle !== member.handle) ||
             !timingSafeEqual(calculated, Buffer.from(member.hash, 'hex')) ||
-            byHandle.get(member.handle)?.hash !== member.hash || blocked.get(email)) {
+            byHandle.get(member.handle)?.hash !== member.hash) {
           throw new HttpError(401, 'Nieprawidłowe dane logowania lub konto jest niedostępne.');
+        }
+        // Reveal a block only after the password has been verified, so this does not
+        // turn the login endpoint into an e-mail/account enumeration oracle.
+        if (blocked.get(email)) {
+          throw new HttpError(403, 'To konto zostało zablokowane przez administrację. Skontaktuj się z administracją ArtVint.');
         }
         if (!member.active) throw new HttpError(403, 'Aktywuj konto linkiem z e-maila przed zalogowaniem.');
         return startSession(member);

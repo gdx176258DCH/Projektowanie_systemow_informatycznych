@@ -6,7 +6,7 @@ import { createArtVintServer } from './server.mjs';
 
 const randomTestPassword = () => `Aa!9${randomBytes(16).toString('hex')}`;
 
-test('registration, password reset, session revocation and account moderation', async t => {
+test('US-02: registration and one-time email activation enable a new account to log in', async t => {
   const messages = [];
   const activations = [];
   const adminPassword = randomTestPassword();
@@ -39,6 +39,10 @@ test('registration, password reset, session revocation and account moderation', 
   }
 
   const account = { handle: '@test', name: 'Test', email: 'test@example.com', password: accountPassword };
+  assert.equal((await request('/api/accounts', { ...account, name: '' })).status, 400);
+  assert.equal((await request('/api/accounts', { ...account, name: 'x'.repeat(121) })).status, 400);
+  assert.equal((await request('/api/accounts', { ...account, password: 'Aa!9' + 'x'.repeat(125) })).status, 400);
+  assert.equal((await request('/api/accounts', { ...account, email: '' })).status, 400);
   assert.equal((await request('/api/demo/login', { handle: '@admin' })).status, 404);
   const page = await fetch(origin);
   assert.match(await page.text(), /<meta name="artvint-api"/);
@@ -209,4 +213,50 @@ test('demo login is absent by default and HTTPS sessions receive Secure cookies 
   assert.match(login.headers.get('set-cookie') || '', /; Secure(?:;|$)/);
   assert.match(login.headers.get('set-cookie') || '', /HttpOnly/);
   assert.match(login.headers.get('set-cookie') || '', /SameSite=Lax/);
+});
+
+
+test('US-05: a blocked account receives a clear message only after the correct password is verified', async t => {
+  const activationLinks = [];
+  const adminPassword = randomTestPassword();
+  const userPassword = randomTestPassword();
+  const server = await createArtVintServer({
+    admin: { email: 'admin@example.com', password: adminPassword },
+    sendActivation: async (email, link) => activationLinks.push({ email, link })
+  });
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = `http://127.0.0.1:${server.address().port}`;
+
+  async function post(path, body, cookie) {
+    const headers = { 'Content-Type': 'application/json', Origin: origin };
+    if (cookie) headers.cookie = cookie;
+    const response = await fetch(origin + path, { method: 'POST', headers, body: JSON.stringify(body) });
+    return { status: response.status, cookie: response.headers.get('set-cookie')?.split(';')[0], body: await response.json() };
+  }
+  async function put(path, body, cookie) {
+    const response = await fetch(origin + path, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json', Origin: origin, cookie }, body: JSON.stringify(body)
+    });
+    return { status: response.status, body: await response.json() };
+  }
+
+  const account = { handle: '@zablokowany', name: 'Test blokady', email: 'blocked@example.com', password: userPassword };
+  assert.equal((await post('/api/accounts', account)).status, 201);
+  const token = new URLSearchParams(new URL(activationLinks[0].link).hash.slice(1)).get('token');
+  assert.equal((await post('/api/accounts/activate', { token })).status, 200);
+  const admin = await post('/api/login', { email: 'admin@example.com', password: adminPassword });
+  assert.equal(admin.status, 200);
+  assert.equal((await put('/api/admin/block-email', { email: account.email, blocked: true }, admin.cookie)).status, 200);
+
+  const blockedLogin = await post('/api/login', { email: account.email, password: userPassword });
+  assert.equal(blockedLogin.status, 403);
+  assert.match(blockedLogin.body.error, /konto zostało zablokowane/i);
+  assert.match(blockedLogin.body.error, /skontaktuj się z administracją/i);
+  assert.equal(blockedLogin.cookie, undefined);
+
+  const wrongPassword = await post('/api/login', { email: account.email, password: randomTestPassword() });
+  assert.equal(wrongPassword.status, 401);
+  assert.doesNotMatch(wrongPassword.body.error, /zablokowane/i);
 });

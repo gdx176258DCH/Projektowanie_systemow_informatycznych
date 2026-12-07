@@ -2418,7 +2418,7 @@
 
     function selectLockerPoint(code) {
       const type = getPickupType();
-      const point = availablePickupPoints.find(entry => entry.code === code && entry.type === type);
+      const point = window.ArtVintSecurity.findPickupPoint(availablePickupPoints, code, type);
       if (!point) return;
       selectedPickup = point;
       const label = pickupLabel(point);
@@ -2465,7 +2465,7 @@
       document.getElementById("buy-item-header").innerHTML = `
         <div class="bg-stone-50 p-3 rounded-2xl border flex justify-between items-center">
           <div class="flex items-center gap-3">
-            <img src="${safeImageURL(item.image)}" class="w-12 h-12 rounded-xl object-cover">
+            <img src="${safeImageURL(item.image)}" alt="${escapeHTML(item.title || 'Dzieło rękodzielnicze')}" class="w-12 h-12 rounded-xl object-cover">
             <div>
               <div class="font-bold text-sm text-stone-900">${escapeHTML(item.title)}</div>
               <div class="text-xs text-stone-500">${item.author} • ${escapeHTML(item.dimensions)}</div>
@@ -2549,7 +2549,7 @@
       document.getElementById("certificate-body-content").innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
           <div class="sm:col-span-1">
-            <img src="${safeImageURL(ord.image || art.image || 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=500&q=80')}" class="w-full h-44 object-cover rounded-xl border-2 border-stone-300 shadow-sm">
+            <img src="${safeImageURL(ord.image || art.image || 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=500&q=80')}" alt="${escapeHTML(ord.title || art.title || 'Dzieło rękodzielnicze')}" class="w-full h-44 object-cover rounded-xl border-2 border-stone-300 shadow-sm">
           </div>
           <div class="sm:col-span-2 space-y-2.5 text-xs text-stone-800">
             <div>
@@ -3415,7 +3415,7 @@
                 ${mySold.map(a => `
                   <div class="p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between gap-3 bg-stone-50">
                     <div class="flex items-center gap-3">
-                      <img src="${safeImageURL(a.image)}" class="w-14 h-14 rounded-xl object-cover">
+                      <img src="${safeImageURL(a.image)}" alt="${escapeHTML(a.title || 'Dzieło rękodzielnicze')}" class="w-14 h-14 rounded-xl object-cover">
                       <div class="text-xs">
                         <div class="font-bold text-stone-900">${escapeHTML(a.title)}</div>
                         <div class="text-stone-500">${escapeHTML(a.category)} • ${escapeHTML(a.dimensions)}</div>
@@ -3514,7 +3514,7 @@
               ${artworks.map(a => `
                 <div class="py-3 flex flex-wrap justify-between items-center gap-3">
                   <div class="flex items-center gap-3">
-                    <img src="${safeImageURL(a.image)}" class="w-12 h-12 rounded-xl object-cover">
+                    <img src="${safeImageURL(a.image)}" alt="${escapeHTML(a.title || 'Dzieło rękodzielnicze')}" class="w-12 h-12 rounded-xl object-cover">
                     <div>
                       <div class="font-bold text-stone-900">${escapeHTML(a.title)} <span class="text-teal-700">(${a.price} zł)</span></div>
                       <div class="text-stone-500">Twórca: <button onclick="openArtistPortfolio('${a.author}')" class="underline font-semibold">${a.author}</button> • ${escapeHTML(a.category)} • Status: <strong>${a.sold ? 'Sprzedane' : 'W sprzedaży'}</strong></div>
@@ -3544,43 +3544,26 @@
       grid.classList.remove("hidden");
       customPanel.classList.add("hidden");
 
-      const query = document.getElementById("search-input").value.trim().toLowerCase();
-      const minP = parseInt(document.getElementById("filter-min-price").value, 10) || 0;
-      const maxPrice = document.getElementById("filter-max-price").value;
-      const maxP = maxPrice === "" ? Infinity : Number(maxPrice);
-      const saleType = document.getElementById("filter-sale-type").value;
-      const feature = document.getElementById("filter-feature").value;
-      const avail = document.getElementById("filter-availability").value;
-      const sortBy = document.getElementById("filter-sort").value;
-
-      let filtered = artworks.filter(item => {
-        const effectivePrice = agreedPrice(item) ?? item.price;
-        if (activeCategory !== "Wszystkie" && item.category !== activeCategory) return false;
-        if (currentTab === "favorites" && !isLiked(item)) return false;
-        if (currentTab === "my-studio" && (!currentUser || item.author !== currentUser.handle)) return false;
-        if (avail === "available" && item.sold) return false;
-        if (effectivePrice < minP || effectivePrice > maxP) return false;
-
-        if (saleType === "negotiable" && !item.negotiable) return false;
-        if (saleType === "custom" && !item.custom) return false;
-        if (saleType === "buynow" && item.negotiable) return false;
-
-        if (feature === "framed" && !item.framed) return false;
-        if (feature === "unframed" && item.framed) return false;
-        if (feature === "unique" && !item.unique) return false;
-
-        if (query) {
-          const prof = artistProfiles[item.author] || {};
-          const hay = `${item.title} ${item.author} ${prof.name || ''} ${prof.city || ''} ${item.technique} ${item.category} ${item.dimensions}`.toLowerCase();
-          if (!hay.includes(query)) return false;
+      const filtered = window.ArtVintSecurity.filterArtworkItems(
+        artworks,
+        {
+          query: document.getElementById("search-input").value,
+          minPrice: document.getElementById("filter-min-price").value,
+          maxPrice: document.getElementById("filter-max-price").value,
+          saleType: document.getElementById("filter-sale-type").value,
+          feature: document.getElementById("filter-feature").value,
+          availability: document.getElementById("filter-availability").value,
+          sortBy: document.getElementById("filter-sort").value
+        },
+        {
+          activeCategory,
+          currentTab,
+          currentUserHandle: currentUser?.handle,
+          artistProfiles,
+          isLiked,
+          agreedPrice
         }
-        return true;
-      });
-
-      if (sortBy === "popular") filtered.sort((a, b) => b.likes - a.likes);
-      if (sortBy === "newest") filtered.sort((a, b) => b.id - a.id);
-      if (sortBy === "price-asc") filtered.sort((a, b) => (agreedPrice(a) ?? a.price) - (agreedPrice(b) ?? b.price));
-      if (sortBy === "price-desc") filtered.sort((a, b) => (agreedPrice(b) ?? b.price) - (agreedPrice(a) ?? a.price));
+      );
 
       document.getElementById("results-counter").innerText = `${filtered.length} prac`;
 

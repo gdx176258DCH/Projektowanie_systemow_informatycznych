@@ -78,10 +78,17 @@ Czat w trybie serwerowym pobiera rozmowy i listę aktywnych użytkowników z `GE
 
 Stara historia zapisana w przeglądarce pozostaje dostępna dla lokalnych kont po otwarciu pliku HTML.
 
-## Testy
+## Testy i CI
+
+Wymagany jest Node.js 22.13 lub nowszy. Uruchomienie całego zestawu:
 
 ```powershell
+npm ci
 npm test
 ```
 
-Test integracyjny uruchamia API na porcie przydzielonym przez system i przechwytuje wiadomość przez testowy transport, bez wysyłania jej do zewnętrznej skrzynki.
+Testy znajdują się w `server.test.mjs`, `demo-data.test.mjs`, `security-utils.test.mjs` i `pickup-points.test.mjs`. Obejmują m.in. cykl rejestracji i aktywacji konta, blokowanie użytkownika, izolację czatu, filtrowanie katalogu, bezpieczne renderowanie danych, wybór punktu odbioru i przypadki brzegowe. Integracje SMTP i InPost są zastąpione atrapami — testy nie wysyłają prawdziwej poczty i nie wymagają klucza DPD.
+
+GitHub Actions w `.github/workflows/ci.yml` uruchamia `npm ci` oraz `npm test` dla każdego `push` i `pull_request`. Wynik zdalnego CI można potwierdzić w zakładce **Actions** repozytorium po wypchnięciu zmian.
+
+Strategia i mapowanie testów na backlog znajdują się w [`docs/04-strategia-testow.md`](docs/04-strategia-testow.md). Krytyczna ocena szkicu testu AI: [`docs/04-przeglad-testu-ai.md`](docs/04-przeglad-testu-ai.md).
