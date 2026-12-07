@@ -1,0 +1,63 @@
+@startuml ArtVint_C4_Containers
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+skinparam rectangle {
+  RoundCorner 12
+  BorderColor #8B6B4A
+}
+skinparam database {
+  BorderColor #54745B
+}
+
+actor "Gość / kupujący" as Buyer
+actor "Artysta" as Artist
+actor "Administrator" as Admin
+
+rectangle "ArtVint — docelowa architektura" {
+  rectangle "Aplikacja webowa\n[Kontener: przeglądarka]\nHTML / CSS / JavaScript\nKatalog, konto, pracownia, koszyk,\nmoderacja, wydarzenia" as Web #FFF3E2
+
+  rectangle "Backend API\n[Kontener: Node.js]\nREST / HTTPS / JSON\n\nModuły modularnego monolitu:\nAuth • Catalog • Delivery • Negotiation\nOrders • Payments • Monetization\nModeration • Media • Events\nAdvertising • Messaging" as API #FFF3E2
+
+  database "PostgreSQL\n[Kontener: relacyjna baza danych]\nKonta, sesje, oferty, zamówienia,\nnegocjacje, płatności, prowizje,\nwiadomości, wydarzenia, reklamy" as DB
+
+  database "Redis / Cache\n[Kontener: cache] \nWyniki punktów odbioru\n+ opcjonalnie gorące odczyty katalogu" as Cache
+
+  rectangle "Magazyn obiektowy\n[Kontener: storage]\nZdjęcia ofert i WIP\nMetadane/URI w PostgreSQL" as Storage #EAF3FF
+}
+
+rectangle "Usługa e-mail\n[System zewnętrzny]" as Email #EAF3FF
+rectangle "Operator płatności\n[System zewnętrzny]" as Payment #EAF3FF
+rectangle "API przewoźników\n[Systemy zewnętrzne]" as Carriers #EAF3FF
+
+Buyer --> Web : HTTPS
+Artist --> Web : HTTPS
+Admin --> Web : HTTPS
+Web --> API : HTTPS / JSON
+API --> DB : SQL / transakcje
+API --> Cache : odczyt/zapis cache
+API --> Storage : zapis/odczyt plików
+API --> Email : SMTP / HTTPS
+API --> Payment : HTTPS / webhooki
+API --> Carriers : HTTPS / API punktów
+
+note bottom of API
+  Backend jest bezstanowy w odniesieniu
+  do sesji żądania; dane domenowe
+  i stan sesji są centralizowane.
+  Moduły działają w jednym wdrożeniu.
+end note
+
+note bottom of Cache
+  Cache ma TTL i może być odbudowany.
+  Nie przechowuje ostatecznego statusu
+  zamówienia ani płatności.
+end note
+
+note bottom of DB
+  PostgreSQL jest źródłem prawdy.
+  Zapis zamówienia, statusu pracy
+  i prowizji wymaga transakcji.
+end note
+@enduml

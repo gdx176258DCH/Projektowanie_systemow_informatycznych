@@ -1,0 +1,47 @@
+@startuml ArtVint_C4_Context
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+skinparam rectangle {
+  RoundCorner 12
+  BorderColor #8B6B4A
+}
+skinparam actor {
+  BorderColor #546B50
+}
+
+actor "Gość" as Visitor
+actor "Kupujący" as Buyer
+actor "Artysta" as Artist
+actor "Administrator" as Admin
+
+rectangle "ArtVint\n[System]" as ArtVint #FFF3E2 {
+  note bottom
+    Marketplace rękodzieła:
+    katalog, konta, portfolio,
+    negocjacje, zamówienia,
+    dostawa, płatności, moderacja,
+    wydarzenia i reklamy.
+  end note
+}
+
+rectangle "Usługa e-mail\n[System zewnętrzny]" as Email #EAF3FF
+rectangle "Operator płatności\n[System zewnętrzny]" as Payment #EAF3FF
+rectangle "API punktów odbioru\nInPost / ORLEN / DPD\n[Systemy zewnętrzne]" as Carriers #EAF3FF
+
+Visitor --> ArtVint : przegląda katalog\ni reklamy
+Buyer --> ArtVint : szuka, negocjuje,\nrezerwuje i kupuje
+Artist --> ArtVint : publikuje, sprzedaje,\nkonfiguruje dostawę
+Admin --> ArtVint : moderuje\ni zarządza platformą
+ArtVint --> Email : wysyła link\naktywacyjny
+ArtVint --> Payment : zleca płatność;\nweryfikuje wynik
+ArtVint --> Carriers : wyszukuje\npunkty odbioru
+
+note bottom of ArtVint
+  US-08 (rzemieślniczy interfejs) jest
+  wymaganiem przekrojowym dla UI.
+  US-15 (etykiety kurierskie) jest
+  poza zakresem bieżącego etapu.
+end note
+@enduml

@@ -1,0 +1,269 @@
+@startuml ArtVint_ERD
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFF9F0
+  BorderColor #8B6B4A
+  FontColor #33291F
+}
+
+entity "User" as User {
+  * user_id : UUID <<PK>>
+  --
+  email : varchar <<UQ>>
+  password_hash : varchar
+  account_status : enum
+  role : enum
+  created_at : timestamp
+}
+
+entity "Session" as Session {
+  * session_id : UUID <<PK>>
+  --
+  user_id : UUID <<FK>>
+  token_hash : varchar
+  expires_at : timestamp
+  revoked_at : timestamp
+}
+
+entity "EmailActivationToken" as Activation {
+  * activation_id : UUID <<PK>>
+  --
+  user_id : UUID <<FK>>
+  token_hash : varchar
+  expires_at : timestamp
+  used_at : timestamp
+}
+
+entity "ArtistProfile" as ArtistProfile {
+  * artist_profile_id : UUID <<PK>>
+  --
+  user_id : UUID <<FK, UQ>>
+  workshop_name : varchar
+  description : text
+}
+
+entity "DeliveryMethod" as DeliveryMethod {
+  * delivery_method_id : UUID <<PK>>
+  --
+  code : enum
+  display_name : varchar
+}
+
+entity "ArtistDeliveryOption" as ArtistDeliveryOption {
+  * artist_profile_id : UUID <<PK, FK>>
+  * delivery_method_id : UUID <<PK, FK>>
+  --
+  enabled : boolean
+}
+
+entity "Category" as Category {
+  * category_id : UUID <<PK>>
+  --
+  name : varchar
+}
+
+entity "Artwork" as Artwork {
+  * artwork_id : UUID <<PK>>
+  --
+  artist_profile_id : UUID <<FK>>
+  category_id : UUID <<FK>>
+  title : varchar
+  description : text
+  original_price : decimal
+  active_price : decimal
+  availability_status : enum
+  created_at : timestamp
+}
+
+entity "ArtworkMedia" as Media {
+  * media_id : UUID <<PK>>
+  --
+  artwork_id : UUID <<FK>>
+  media_type : enum [MAIN/WIP]
+  file_uri : varchar
+  sequence_no : int
+  alt_text : varchar
+}
+
+entity "Negotiation" as Negotiation {
+  * negotiation_id : UUID <<PK>>
+  --
+  artwork_id : UUID <<FK>>
+  buyer_user_id : UUID <<FK>>
+  proposed_price : decimal
+  status : enum
+  created_at : timestamp
+  accepted_at : timestamp
+}
+
+entity "Order" as Order {
+  * order_id : UUID <<PK>>
+  --
+  buyer_user_id : UUID <<FK>>
+  artist_profile_id : UUID <<FK>>
+  delivery_method_id : UUID <<FK>>
+  status : enum
+  pickup_provider_code : varchar
+  pickup_external_id : varchar
+  pickup_address_snapshot : text
+  created_at : timestamp
+}
+
+entity "OrderItem" as OrderItem {
+  * order_item_id : UUID <<PK>>
+  --
+  order_id : UUID <<FK>>
+  artwork_id : UUID <<FK>>
+  original_price_snapshot : decimal
+  final_price_snapshot : decimal
+}
+
+entity "Payment" as Payment {
+  * payment_id : UUID <<PK>>
+  --
+  order_id : UUID <<FK, nullable>>
+  promotion_id : UUID <<FK, nullable>>
+  provider_code : varchar
+  provider_reference : varchar
+  amount : decimal
+  status : enum
+  created_at : timestamp
+}
+
+entity "Commission" as Commission {
+  * commission_id : UUID <<PK>>
+  --
+  order_id : UUID <<FK, UQ>>
+  payment_id : UUID <<FK, UQ>>
+  rate : decimal
+  amount : decimal
+  status : enum
+}
+
+entity "Promotion" as Promotion {
+  * promotion_id : UUID <<PK>>
+  --
+  artwork_id : UUID <<FK>>
+  artist_profile_id : UUID <<FK>>
+  starts_at : timestamp
+  ends_at : timestamp
+  status : enum
+}
+
+entity "Conversation" as Conversation {
+  * conversation_id : UUID <<PK>>
+  --
+  artwork_id : UUID <<FK, nullable>>
+  created_at : timestamp
+}
+
+entity "ConversationParticipant" as Participant {
+  * conversation_id : UUID <<PK, FK>>
+  * user_id : UUID <<PK, FK>>
+}
+
+entity "Message" as Message {
+  * message_id : UUID <<PK>>
+  --
+  conversation_id : UUID <<FK>>
+  sender_user_id : UUID <<FK>>
+  body : text
+  created_at : timestamp
+}
+
+entity "Event" as Event {
+  * event_id : UUID <<PK>>
+  --
+  artist_profile_id : UUID <<FK>>
+  title : varchar
+  location : varchar
+  starts_at : timestamp
+  ends_at : timestamp
+}
+
+entity "Reservation" as Reservation {
+  * reservation_id : UUID <<PK>>
+  --
+  event_id : UUID <<FK>>
+  artwork_id : UUID <<FK>>
+  buyer_user_id : UUID <<FK>>
+  status : enum
+  created_at : timestamp
+}
+
+entity "Advertisement" as Advertisement {
+  * advertisement_id : UUID <<PK>>
+  --
+  title : varchar
+  creative_uri : varchar
+  destination_url : varchar
+  placement_code : varchar
+  starts_at : timestamp
+  ends_at : timestamp
+  status : enum
+}
+
+User ||--o{ Session : "ma sesje"
+User ||--o{ Activation : "aktywuje"
+User ||--o| ArtistProfile : "posiada profil"
+ArtistProfile ||--o{ Artwork : "publikuje"
+Category ||--o{ Artwork : "klasyfikuje"
+ArtistProfile ||--o{ ArtistDeliveryOption : "konfiguruje"
+DeliveryMethod ||--o{ ArtistDeliveryOption : "jest opcją"
+Artwork ||--o{ Media : "ma zdjęcia"
+Artwork ||--o{ Negotiation : "jest negocjowane"
+User ||--o{ Negotiation : "składa propozycje"
+User ||--o{ Order : "kupuje"
+ArtistProfile ||--o{ Order : "sprzedaje w"
+DeliveryMethod ||--o{ Order : "wybrana metoda"
+Order ||--|{ OrderItem : "zawiera"
+Artwork ||--o{ OrderItem : "jest pozycją"
+Order ||--o{ Payment : "ma próby płatności"
+Order ||--o| Commission : "generuje prowizję"
+Payment ||--o| Commission : "potwierdza"
+Artwork ||--o{ Promotion : "jest promowane"
+ArtistProfile ||--o{ Promotion : "kupuje wyróżnienie"
+Promotion ||--o{ Payment : "jest opłacane przez"
+Conversation ||--o{ Participant : "ma uczestników"
+User ||--o{ Participant : "uczestniczy"
+Conversation ||--o{ Message : "zawiera"
+User ||--o{ Message : "wysyła"
+ArtistProfile ||--o{ Event : "organizuje"
+Event ||--o{ Reservation : "przyjmuje"
+Artwork ||--o{ Reservation : "jest rezerwowane"
+User ||--o{ Reservation : "rezerwuje"
+
+note right of Artwork
+  Jedna kategoria główna w tym modelu.
+  active_price = cena do wyświetlenia;
+  po akceptacji negocjacji może być
+  niższa od original_price.
+end note
+
+note bottom of OrderItem
+  Migawka cen chroni historię zamówienia.
+  W jednym zamówieniu przyjęto pozycje
+  od jednego artysty. Koszyk wielosprzedawcy
+  dzieli się na osobne zamówienia.
+end note
+
+note right of Media
+  Dla WIP: od 1 do 3 zdjęć (US-12).
+  alt_text wspiera NFR-03.
+  Plik znajduje się w magazynie obiektowym;
+  baza przechowuje metadane i URI.
+end note
+
+note bottom of Payment
+  Płatność może dotyczyć zamówienia
+  albo wyróżnienia. W implementacji
+  należy wymusić dokładnie jeden cel.
+end note
+
+note bottom of Message
+  Wiadomości są danymi trwałymi
+  zgodnie z NFR-04.
+end note
+@enduml

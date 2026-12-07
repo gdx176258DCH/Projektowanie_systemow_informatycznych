@@ -1,0 +1,115 @@
+@startuml ArtVint_Use_Case
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #FFF9F0
+  BorderColor #8B6B4A
+  ArrowColor #6B5A49
+}
+skinparam rectangle {
+  BorderColor #8B6B4A
+}
+
+actor "Gość" as Guest
+actor "Użytkownik" as User
+actor "Kupujący" as Buyer
+actor "Artysta" as Artist
+actor "Administrator" as Admin
+actor "Usługa e-mail" as Email
+actor "Operator płatności" as PSP
+actor "API punktów odbioru\nInPost / ORLEN / DPD" as CarrierAPI
+
+User <|-- Buyer
+User <|-- Artist
+User <|-- Admin
+
+rectangle "ArtVint" {
+  usecase "[US-01] Przeglądaj,\nwyszukuj i filtruj katalog" as UC_Catalog
+  usecase "[US-02] Zarejestruj\ni aktywuj konto" as UC_Register
+  usecase "Wyślij e-mail\naktywacyjny" as UC_Email
+  usecase "[US-02] Zaloguj się" as UC_Login
+  usecase "[US-05] Pokaż komunikat\no blokadzie konta" as UC_Blocked
+
+  usecase "[US-06] Zarządzaj ofertami\ni portfolio" as UC_ManageWorks
+  usecase "[US-06] Przeglądaj i obsługuj\nzamówienia" as UC_ManageOrders
+  usecase "Przeglądaj koszyk" as UC_Cart
+  usecase "[US-07] Ustaw dostępne\nmetody dostawy" as UC_ShippingConfig
+  usecase "[US-03, US-07] Wybierz metodę\ndostawy" as UC_ShippingChoice
+  usecase "[US-03] Wyszukaj i wybierz\npunkt odbioru" as UC_Pickup
+
+  usecase "[US-09] Negocjuj cenę dzieła" as UC_Negotiate
+  usecase "[US-09] Pokaż zaakceptowaną\ncenę i cenę pierwotną" as UC_DiscountPrice
+
+  usecase "[US-11] Złóż i opłać\nzamówienie" as UC_Order
+  usecase "Obsłuż płatność online" as UC_Payment
+  usecase "[US-11] Zarejestruj\nprowizję platformy" as UC_Commission
+  usecase "[US-10] Wyróżnij\ni podbij ofertę" as UC_Promote
+
+  usecase "[US-04] Moderuj oferty\ni blokuj konta" as UC_Moderate
+  usecase "[US-12] Dodaj zdjęcia\nprocesu tworzenia (WIP)" as UC_WIP
+  usecase "[US-13] Zarządzaj\nkalendarzem wydarzeń" as UC_Events
+  usecase "[US-13] Zarezerwuj dzieło\ndo obejrzenia na wydarzeniu" as UC_Reserve
+  usecase "[US-14] Wyświetl\noznaczoną reklamę" as UC_Ads
+  usecase "Wysyłaj i odczytuj\nwiadomości" as UC_Messages
+}
+
+Guest --> UC_Catalog
+Guest --> UC_Register
+Guest --> UC_Ads
+User --> UC_Register
+User --> UC_Login
+Buyer --> UC_Catalog
+Buyer --> UC_ShippingChoice
+Buyer --> UC_Negotiate
+Buyer --> UC_Order
+Buyer --> UC_Cart
+Buyer --> UC_ManageOrders
+Buyer --> UC_Reserve
+Buyer --> UC_Ads
+Buyer --> UC_Messages
+Artist --> UC_ManageWorks
+Artist --> UC_ManageOrders
+Artist --> UC_ShippingConfig
+Artist --> UC_Negotiate
+Artist --> UC_Promote
+Artist --> UC_WIP
+Artist --> UC_Events
+Artist --> UC_Messages
+Admin --> UC_Moderate
+Admin --> UC_Ads
+
+UC_Register .> UC_Email : <<include>>
+Email --> UC_Email
+UC_Blocked .> UC_Login : <<extend>>\n[konto zablokowane]
+UC_Pickup .> UC_ShippingChoice : <<extend>>\n[wysyłka kurierska]
+CarrierAPI --> UC_Pickup
+UC_DiscountPrice .> UC_Catalog : <<extend>>\n[negocjacja zaakceptowana]
+UC_DiscountPrice .> UC_Cart : <<extend>>\n[negocjacja zaakceptowana]
+UC_Order .> UC_ShippingChoice : <<include>>
+UC_Order .> UC_Payment : <<include>>
+PSP --> UC_Payment
+UC_Commission .> UC_Payment : <<extend>>\n[płatność za zamówienie potwierdzona]
+UC_Promote .> UC_Payment : <<include>>
+
+note bottom of UC_ManageWorks
+  US-06: oferty, portfolio i zamówienia,
+  a także dane negocjacji i wiadomości, są wspólne
+  między urządzeniami — trwały zapis
+  po stronie serwera (NFR-04).
+end note
+
+note bottom of UC_Ads
+  US-08 jest wymaganiem przekrojowym
+  dla interfejsu, nie osobnym celem aktora.
+  US-15 (etykiety kurierskie) pozostaje
+  poza zakresem bieżącego etapu.
+end note
+
+note right of UC_Messages
+  Wiadomości uwzględniono ze względu
+  na NFR-04. W backlogu zadania 1
+  nie mają osobnej historyjki US.
+end note
+@enduml
