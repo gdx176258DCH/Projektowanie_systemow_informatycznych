@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <!-- artvint-api-mode -->
+  <!-- artvint-demo-login -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ArtVint – Autorska Sztuka, Portfolio Twórców i Rękodzieło</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -268,6 +269,7 @@
           <li><button onclick="openInfoModal('zero-fee')" class="hover:text-teal-700">Model 0% prowizji dla artystów</button></li>
           <li><button onclick="openInfoModal('anti-ai')" class="hover:text-teal-700">Weryfikacja prac i certyfikaty</button></li>
           <li><button onclick="openInfoModal('shipping')" class="hover:text-teal-700">Przesyłka Pancerna „Ostrożnie Sztuka”</button></li>
+          <li><a href="privacy.html" class="hover:text-teal-700 underline">Informacja o danych i prywatności</a></li>
         </ul>
       </div>
 
@@ -348,6 +350,7 @@
         <button id="resend-activation-btn" type="button" onclick="resendActivation()" class="hidden text-sm font-semibold text-teal-800 hover:underline">Wyślij ponownie link aktywacyjny</button>
         <p id="login-feedback" class="hidden text-sm text-stone-700" role="status"></p>
       </form>
+      <p class="text-[11px] leading-relaxed text-stone-500">Informacje o danych konta, czacie i pamięci przeglądarki: <a href="privacy.html" class="text-teal-800 underline font-semibold" target="_blank" rel="noopener">informacja o prywatności</a>.</p>
       <button type="button" onclick="openPasswordReset()" class="mt-3 text-sm font-semibold text-teal-800 hover:underline">Nie pamiętasz hasła?</button>
     </div>
   </div>
@@ -775,6 +778,7 @@
     </div>
   </div>
 
+  <script src="security-utils.cjs"></script>
   <script src="demo-data.js"></script>
   <script>
     /* ============================================================================
@@ -1046,8 +1050,11 @@
     let uploadRevision = 0;
 
     function escapeHTML(value) {
-      const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-      return String(value ?? "").replace(/[&<>"']/g, character => entities[character]);
+      return window.ArtVintSecurity.escapeHTML(value);
+    }
+
+    function safeImageURL(value) {
+      return escapeHTML(window.ArtVintSecurity.safeImageUrl(value));
     }
 
     function isRegularUser() { return currentUser?.role === "Użytkownik"; }
@@ -1904,7 +1911,7 @@
           <div class="space-y-3">
             <!-- Scena wizualizatora -->
             <div id="artwork-preview-stage" class="rounded-2xl overflow-hidden bg-stone-100 border border-stone-200 h-[420px] flex flex-col items-center justify-center relative transition-colors duration-300 select-none">
-              <img id="artwork-stage-img" src="${item.image}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover transition-all duration-300">
+              <img id="artwork-stage-img" src="${safeImageURL(item.image)}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover transition-all duration-300">
 
               ${supportsWallPreview(item) ? `
               <!-- Sylwetka sofy w trybie ściennym -->
@@ -1958,7 +1965,7 @@
               <!-- Wizytówka autora z przejściem do Portfolio -->
               <div class="detail-author mt-2.5 p-2.5 rounded-2xl bg-stone-50 border border-stone-200/90">
                 <div class="detail-author-identity">
-                  <img src="${prof.avatar}" alt="${escapeHTML(prof.name)}" class="w-10 h-10 shrink-0 rounded-full object-cover ring-2 ring-white shadow-sm">
+                  <img src="${safeImageURL(prof.avatar)}" alt="${escapeHTML(prof.name)}" class="w-10 h-10 shrink-0 rounded-full object-cover ring-2 ring-white shadow-sm">
                   <div class="detail-author-data">
                     <div class="detail-author-name text-xs font-bold text-stone-900">
                       <span>${escapeHTML(prof.name)}</span>
@@ -2458,7 +2465,7 @@
       document.getElementById("buy-item-header").innerHTML = `
         <div class="bg-stone-50 p-3 rounded-2xl border flex justify-between items-center">
           <div class="flex items-center gap-3">
-            <img src="${item.image}" class="w-12 h-12 rounded-xl object-cover">
+            <img src="${safeImageURL(item.image)}" class="w-12 h-12 rounded-xl object-cover">
             <div>
               <div class="font-bold text-sm text-stone-900">${escapeHTML(item.title)}</div>
               <div class="text-xs text-stone-500">${item.author} • ${escapeHTML(item.dimensions)}</div>
@@ -2542,7 +2549,7 @@
       document.getElementById("certificate-body-content").innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
           <div class="sm:col-span-1">
-            <img src="${ord.image || art.image || 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=500&q=80'}" class="w-full h-44 object-cover rounded-xl border-2 border-stone-300 shadow-sm">
+            <img src="${safeImageURL(ord.image || art.image || 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=500&q=80')}" class="w-full h-44 object-cover rounded-xl border-2 border-stone-300 shadow-sm">
           </div>
           <div class="sm:col-span-2 space-y-2.5 text-xs text-stone-800">
             <div>
@@ -2884,28 +2891,41 @@
        9. RENDEROWANIE GŁÓWNE: PORTFOLIO AUTORA, LISTA PRACOWNI I KATALOG
        ============================================================================ */
     function renderArtworkCardHTML(item) {
-      const finalPrice = agreedPrice(item) ?? item.price;
+      const author = typeof item.author === "string" ? item.author : "";
+      const authorAttribute = escapeHTML(author);
+      const itemId = Number.isSafeInteger(item.id) && item.id > 0 ? item.id : 0;
+      const rawPrice = Number(item.price);
+      const originalPrice = Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+      const agreed = agreedPrice(item);
+      const agreedNumber = Number(agreed);
+      const hasAgreedPrice = agreed !== undefined && agreed !== null &&
+        Number.isFinite(agreedNumber) && agreedNumber >= 0 && agreedNumber < originalPrice;
+      const finalPrice = hasAgreedPrice ? agreedNumber : originalPrice;
       const fee = Math.round(finalPrice * 0.05) + 6;
+      const likes = Number.isSafeInteger(Number(item.likes)) && Number(item.likes) >= 0 ? Number(item.likes) : 0;
       const canEdit = canManageArtwork(item);
-      const showBuyerActions = !currentUser || (!isAdmin() && item.author !== currentUser.handle);
-      const ratingInfo = getArtistRating(item.author);
-      ensureArtistProfileExists(item.author);
-      const prof = artistProfiles[item.author];
+      const showBuyerActions = !currentUser || (!isAdmin() && author !== currentUser.handle);
+      const ratingInfo = getArtistRating(author);
+      const rating = Number.isFinite(Number(ratingInfo.avg)) ? escapeHTML(ratingInfo.avg) : "0";
+      ensureArtistProfileExists(author);
+      const prof = artistProfiles[author];
+      const authorAvatar = safeImageURL(prof?.avatar);
+      const artworkImage = safeImageURL(item.image);
 
       return `
         <div class="bg-white rounded-3xl border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between card-zoom">
           <div>
             <div class="artwork-card-header px-4 py-2.5 text-xs border-b border-stone-100">
-              <button onclick="openArtistPortfolio('${item.author}')" class="artwork-card-author font-bold text-stone-800 hover:text-teal-700 group" title="Otwórz Portfolio Autora ${escapeHTML(prof.name)} (${escapeHTML(item.author)})">
-                <img src="${prof.avatar}" alt="${escapeHTML(item.author)}" class="w-5 h-5 shrink-0 rounded-full object-cover ring-1 ring-stone-300">
-                <span class="artwork-card-handle group-hover:underline">${escapeHTML(item.author)}</span>
-                <span class="artwork-card-rating text-[10px] text-amber-600 font-semibold"><i class="fa-solid fa-star" aria-hidden="true"></i> ${ratingInfo.avg}</span>
+              <button data-artist-handle="${authorAttribute}" onclick="openArtistPortfolio(this.dataset.artistHandle)" class="artwork-card-author font-bold text-stone-800 hover:text-teal-700 group" title="Otwórz Portfolio Autora ${escapeHTML(prof.name)} (${authorAttribute})">
+                <img src="${authorAvatar}" alt="${authorAttribute}" class="w-5 h-5 shrink-0 rounded-full object-cover ring-1 ring-stone-300">
+                <span class="artwork-card-handle group-hover:underline">${authorAttribute}</span>
+                <span class="artwork-card-rating text-[10px] text-amber-600 font-semibold"><i class="fa-solid fa-star" aria-hidden="true"></i> ${rating}</span>
               </button>
               ${verificationBadgeHTML(item)}
             </div>
 
-            <div onclick="openDetailModal(${item.id})" class="relative h-56 bg-stone-100 overflow-hidden cursor-pointer">
-              <img src="${item.image}" alt="${escapeHTML(item.title)}" loading="lazy" class="artwork-thumb w-full h-full object-cover transition duration-500 ${item.sold ? 'grayscale opacity-60' : ''}">
+            <div onclick="openDetailModal(${itemId})" class="relative h-56 bg-stone-100 overflow-hidden cursor-pointer">
+              <img src="${artworkImage}" alt="${escapeHTML(item.title)}" loading="lazy" class="artwork-thumb w-full h-full object-cover transition duration-500 ${item.sold ? 'grayscale opacity-60' : ''}">
 
               <div class="absolute top-2.5 left-2.5 flex flex-col gap-1">
                 <span class="bg-stone-900/75 backdrop-blur text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
@@ -2920,30 +2940,30 @@
                 </div>
               ` : ''}
 
-              <button onclick="event.stopPropagation(); toggleLike(${item.id});" class="absolute bottom-2.5 right-2.5 bg-white/95 hover:bg-white px-3 py-1 rounded-full text-xs font-bold shadow-md flex items-center gap-1.5">
-                <i class="${isLiked(item) ? 'fa-solid text-rose-600' : 'fa-regular text-stone-500'} fa-heart"></i> <span>${item.likes}</span>
+              <button onclick="event.stopPropagation(); toggleLike(${itemId});" class="absolute bottom-2.5 right-2.5 bg-white/95 hover:bg-white px-3 py-1 rounded-full text-xs font-bold shadow-md flex items-center gap-1.5">
+                <i class="${isLiked(item) ? 'fa-solid text-rose-600' : 'fa-regular text-stone-500'} fa-heart"></i> <span>${likes}</span>
               </button>
             </div>
 
             <div class="p-4 space-y-1">
               <div class="flex justify-between items-baseline">
                 <div>
-                  ${agreedPrice(item) ? `<span class="text-xs line-through text-rose-500 mr-1">${item.price} zł</span>` : ''}
+                  ${hasAgreedPrice ? `<span class="text-xs line-through text-rose-500 mr-1">${originalPrice} zł</span>` : ''}
                   <span class="text-lg font-heading font-extrabold text-stone-900">${finalPrice},00 zł</span>
                 </div>
                 <span class="text-[11px] text-teal-800 font-semibold">${finalPrice + fee} zł z Ochroną</span>
               </div>
-              <h3 onclick="openDetailModal(${item.id})" class="font-bold text-sm text-stone-900 line-clamp-1 cursor-pointer hover:text-teal-700">
+              <h3 onclick="openDetailModal(${itemId})" class="font-bold text-sm text-stone-900 line-clamp-1 cursor-pointer hover:text-teal-700">
                 ${escapeHTML(item.title)}
               </h3>
-              <p class="text-xs text-stone-500 line-clamp-1">${item.category} • ${escapeHTML(item.technique)}</p>
+              <p class="text-xs text-stone-500 line-clamp-1">${escapeHTML(item.category)} • ${escapeHTML(item.technique)}</p>
               <div class="flex gap-1.5 pt-1.5 flex-wrap">
                 ${supportsWallPreview(item) ? `
-                  <button onclick="openDetailModal(${item.id}, true)" class="text-[10px] bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-0.5 rounded-md font-semibold">
+                  <button onclick="openDetailModal(${itemId}, true)" class="text-[10px] bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-0.5 rounded-md font-semibold">
                     <i class="fa-solid fa-couch mr-1 text-teal-700"></i>Przymierz na ścianie
                   </button>
                 ` : ""}
-                <button onclick="openArtistPortfolio('${item.author}')" class="text-[10px] bg-teal-50 hover:bg-teal-100 text-teal-800 px-2 py-0.5 rounded-md font-semibold">
+                <button data-artist-handle="${authorAttribute}" onclick="openArtistPortfolio(this.dataset.artistHandle)" class="text-[10px] bg-teal-50 hover:bg-teal-100 text-teal-800 px-2 py-0.5 rounded-md font-semibold">
                   <i class="fa-regular fa-id-badge mr-1"></i>Portfolio
                 </button>
               </div>
@@ -2953,24 +2973,24 @@
           <div class="p-4 pt-0 space-y-2">
             ${showBuyerActions ? (item.sold ? `
               <div class="flex gap-1.5">
-                <button onclick="openDetailModal(${item.id})" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-600 font-semibold py-2 rounded-xl text-xs">
+                <button onclick="openDetailModal(${itemId})" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-600 font-semibold py-2 rounded-xl text-xs">
                   Archiwum
                 </button>
-                <button onclick="openCustomOrderModal('${item.author}')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold py-2 rounded-xl text-xs">
+                <button data-artist-handle="${authorAttribute}" onclick="openCustomOrderModal(this.dataset.artistHandle)" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold py-2 rounded-xl text-xs">
                   Zamów podobne
                 </button>
               </div>
             ` : `
               <div class="flex gap-1.5">
-                <button onclick="openBuyModal(${item.id})" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2 rounded-xl text-xs transition shadow-sm">
+                <button onclick="openBuyModal(${itemId})" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2 rounded-xl text-xs transition shadow-sm">
                   Kup teraz
                 </button>
                 ${item.negotiable ? `
-                  <button onclick="openNegotiateModal(${item.id})" class="bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold px-2.5 py-2 rounded-xl text-xs border border-stone-300 transition" title="Negocjuj cenę">
+                  <button onclick="openNegotiateModal(${itemId})" class="bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold px-2.5 py-2 rounded-xl text-xs border border-stone-300 transition" title="Negocjuj cenę">
                     <i class="fa-regular fa-handshake"></i>
                   </button>
                 ` : ''}
-                <button onclick="openChatModal('${item.author}', ${item.id})" class="bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold px-2.5 py-2 rounded-xl text-xs border border-stone-300 transition" title="Napisz do twórcy">
+                <button data-artist-handle="${authorAttribute}" data-artwork-id="${itemId}" onclick="openChatModal(this.dataset.artistHandle, Number(this.dataset.artworkId))" class="bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold px-2.5 py-2 rounded-xl text-xs border border-stone-300 transition" title="Napisz do twórcy">
                   <i class="fa-regular fa-comment-dots"></i>
                 </button>
               </div>
@@ -2978,10 +2998,10 @@
 
             ${canEdit ? `
               <div class="flex gap-1.5 pt-1 border-t border-stone-100">
-                <button onclick="openEditArtwork(${item.id})" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold py-1.5 rounded-lg text-[11px]">
+                <button onclick="openEditArtwork(${itemId})" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold py-1.5 rounded-lg text-[11px]">
                   <i class="fa-solid fa-pen mr-1"></i>Edytuj
                 </button>
-                <button onclick="deleteArtworkById(${item.id})" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold py-1.5 rounded-lg text-[11px]">
+                <button onclick="deleteArtworkById(${itemId})" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold py-1.5 rounded-lg text-[11px]">
                   <i class="fa-solid fa-trash mr-1"></i>Usuń
                 </button>
               </div>
@@ -3029,12 +3049,12 @@
                   <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
                     <div>
                       <div class="h-32 bg-stone-200 relative">
-                        ${prof.cover ? `<img src="${escapeHTML(prof.cover)}" class="w-full h-full object-cover" alt="">` : ""}
+                        ${prof.cover ? `<img src="${safeImageURL(prof.cover)}" class="w-full h-full object-cover" alt="">` : ""}
                         <div class="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent"></div>
                         ${prof.city?.trim() ? `<span class="studio-location absolute top-3 right-3 bg-white/95 text-stone-800 text-[10px] font-bold px-2.5 py-1 rounded-full shadow">
                           <i class="fa-solid fa-location-dot text-teal-700 mr-1"></i>${escapeHTML(prof.city)}
                         </span>` : ''}
-                        <img src="${prof.avatar}" class="w-16 h-16 rounded-2xl object-cover ring-4 ring-white shadow-md absolute -bottom-6 left-5 bg-white" alt="${escapeHTML(prof.name)}">
+                        <img src="${safeImageURL(prof.avatar)}" class="w-16 h-16 rounded-2xl object-cover ring-4 ring-white shadow-md absolute -bottom-6 left-5 bg-white" alt="${escapeHTML(prof.name)}">
                       </div>
 
                       <div class="pt-8 px-5 pb-4 space-y-2">
@@ -3134,7 +3154,7 @@
             <!-- Nagłówek Hero Portfolio Autora (POPRAWIONE POZYCJONOWANIE AVATARA I NAZWY) -->
             <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm">
               <div class="h-48 sm:h-56 relative ${prof.cover ? 'bg-stone-900' : 'bg-teal-50'}">
-                ${prof.cover ? `<img src="${escapeHTML(prof.cover)}" class="w-full h-full object-cover opacity-85" alt="">` : ""}
+                ${prof.cover ? `<img src="${safeImageURL(prof.cover)}" class="w-full h-full object-cover opacity-85" alt="">` : ""}
                 ${prof.cover ? '<div class="absolute inset-0 bg-gradient-to-t from-stone-950/65 via-transparent to-transparent"></div>' : ""}
                 <span class="absolute bottom-4 right-5 bg-white/95 backdrop-blur text-stone-900 text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow flex items-center gap-1.5">
                   <i class="fa-solid fa-shield-halved text-teal-700"></i> ${certifiedCount ? "Pracownia zweryfikowana" : "Pracownia niezweryfikowana"}
@@ -3144,7 +3164,7 @@
               <div class="px-6 pb-6 pt-4 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   <!-- Tylko avatar ma ujemny margines -mt-16, dzięki czemu imię autora jest zawsze na białym tle -->
-                  <img src="${prof.avatar}" alt="${escapeHTML(prof.name)}" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border-4 border-white shadow-lg bg-white -mt-16 relative z-10 shrink-0">
+                  <img src="${safeImageURL(prof.avatar)}" alt="${escapeHTML(prof.name)}" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border-4 border-white shadow-lg bg-white -mt-16 relative z-10 shrink-0">
                   <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
                       <h1 class="text-2xl font-heading font-extrabold text-stone-900">${escapeHTML(prof.name)}</h1>
@@ -3338,7 +3358,7 @@
                 ${myOrders.map(o => `
                   <article class="order-card">
                     <div class="order-main">
-                      <img src="${o.image || 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=200&q=80'}" alt="${escapeHTML(o.title)}" class="w-14 h-14 shrink-0 rounded-xl object-cover border border-stone-200">
+                      <img src="${safeImageURL(o.image || 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=200&q=80')}" alt="${escapeHTML(o.title)}" class="w-14 h-14 shrink-0 rounded-xl object-cover border border-stone-200">
                       <div class="min-w-0 break-words">
                         <span class="font-mono text-[11px] bg-stone-100 px-2 py-0.5 rounded font-bold">${o.id}</span>
                         <span class="font-bold text-sm text-stone-900 ml-1.5">${escapeHTML(o.title)}</span>
@@ -3395,7 +3415,7 @@
                 ${mySold.map(a => `
                   <div class="p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between gap-3 bg-stone-50">
                     <div class="flex items-center gap-3">
-                      <img src="${a.image}" class="w-14 h-14 rounded-xl object-cover">
+                      <img src="${safeImageURL(a.image)}" class="w-14 h-14 rounded-xl object-cover">
                       <div class="text-xs">
                         <div class="font-bold text-stone-900">${escapeHTML(a.title)}</div>
                         <div class="text-stone-500">${escapeHTML(a.category)} • ${escapeHTML(a.dimensions)}</div>
@@ -3494,7 +3514,7 @@
               ${artworks.map(a => `
                 <div class="py-3 flex flex-wrap justify-between items-center gap-3">
                   <div class="flex items-center gap-3">
-                    <img src="${a.image}" class="w-12 h-12 rounded-xl object-cover">
+                    <img src="${safeImageURL(a.image)}" class="w-12 h-12 rounded-xl object-cover">
                     <div>
                       <div class="font-bold text-stone-900">${escapeHTML(a.title)} <span class="text-teal-700">(${a.price} zł)</span></div>
                       <div class="text-stone-500">Twórca: <button onclick="openArtistPortfolio('${a.author}')" class="underline font-semibold">${a.author}</button> • ${escapeHTML(a.category)} • Status: <strong>${a.sold ? 'Sprzedane' : 'W sprzedaży'}</strong></div>
@@ -3655,7 +3675,8 @@
         if (serverMode) {
           document.getElementById("login-submit").textContent = "Zaloguj się";
           document.getElementById("register-submit").classList.remove("hidden");
-          document.getElementById("demo-login-options").classList.remove("hidden");
+          const demoLoginAvailable = document.querySelector('meta[name="artvint-demo-login"]')?.content === "enabled";
+          document.getElementById("demo-login-options").classList.toggle("hidden", !demoLoginAvailable);
           document.getElementById("resend-activation-btn").classList.remove("hidden");
           document.getElementById("password-reset-instructions").textContent = "Podaj e-mail konta. Otrzymasz link do ustawienia nowego hasła.";
           document.getElementById("password-reset-send").textContent = "Wyślij link e-mailem";

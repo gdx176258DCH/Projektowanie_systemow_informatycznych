@@ -1,13 +1,20 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import test from 'node:test';
+import { randomBytes } from 'node:crypto';
 import { createArtVintServer } from './server.mjs';
+
+const randomTestPassword = () => `Aa!9${randomBytes(16).toString('hex')}`;
 
 test('registration, password reset, session revocation and account moderation', async t => {
   const messages = [];
   const activations = [];
+  const adminPassword = randomTestPassword();
+  const accountPassword = randomTestPassword();
+  const wrongPassword = randomTestPassword();
+  const resetPassword = randomTestPassword();
   const server = await createArtVintServer({
-    admin: { email: 'admin@example.com', password: 'Admin!12345' },
+    admin: { email: 'admin@example.com', password: adminPassword },
     sendActivation: async (email, link) => activations.push({ email, link }),
     sendReset: async (email, link) => messages.push({ email, link })
   });
@@ -31,9 +38,13 @@ test('registration, password reset, session revocation and account moderation', 
     };
   }
 
-  const account = { handle: '@test', name: 'Test', email: 'test@example.com', password: 'Old!12345' };
+  const account = { handle: '@test', name: 'Test', email: 'test@example.com', password: accountPassword };
+  assert.equal((await request('/api/demo/login', { handle: '@admin' })).status, 404);
   const page = await fetch(origin);
   assert.match(await page.text(), /<meta name="artvint-api"/);
+  const privacyPage = await fetch(origin + '/privacy');
+  assert.equal(privacyPage.status, 200);
+  assert.match(await privacyPage.text(), /Informacja o danych i prywatności/);
   assert.equal((await request('/api/register', { ...account, role: 'Administrator' })).status, 400);
   const registration = await request('/api/accounts', account);
   assert.equal(registration.status, 201);
@@ -59,7 +70,7 @@ test('registration, password reset, session revocation and account moderation', 
   assert.equal((await request('/api/accounts/@test', { name: 'Test', role: 'Administrator' }, session.cookie, 'PUT')).status, 400);
   assert.equal((await request('/api/accounts/@admin', { name: 'Test' }, session.cookie, 'PUT')).status, 403);
   assert.equal((await request('/api/accounts/@test', undefined, session.cookie, 'DELETE')).status, 403);
-  assert.equal((await request('/api/login', { ...account, password: 'Wrong!12345' })).status, 401);
+  assert.equal((await request('/api/login', { ...account, password: wrongPassword })).status, 401);
 
   const missing = await request('/api/password/reset-request', { email: 'missing@example.com' });
   const result = await request('/api/password/reset-request', { email: 'TEST@example.com' });
@@ -77,7 +88,7 @@ test('registration, password reset, session revocation and account moderation', 
   const token = new URLSearchParams(link.hash.slice(1)).get('token');
   assert.match(token, /^[a-f0-9]{64}$/);
   assert.ok(!JSON.stringify(result.body).includes(token));
-  const reset = { token, password: 'New!12345' };
+  const reset = { token, password: resetPassword };
   assert.equal((await request('/api/password/reset', { ...reset, token: 'invalid' })).status, 400);
   assert.equal((await request('/api/password/reset', reset)).status, 200);
   assert.equal((await request('/api/password/reset', reset)).status, 400);
@@ -86,7 +97,7 @@ test('registration, password reset, session revocation and account moderation', 
   const loggedIn = await request('/api/login', { ...account, password: reset.password });
   assert.equal(loggedIn.status, 200);
 
-  const admin = await request('/api/login', { email: 'admin@example.com', password: 'Admin!12345' });
+  const admin = await request('/api/login', { email: 'admin@example.com', password: adminPassword });
   assert.equal(admin.body.user.role, 'Administrator');
   assert.equal((await request('/api/accounts', undefined, admin.cookie)).body.accounts.length, 2);
   assert.equal((await request('/api/admin/block-email', { email: account.email, blocked: true }, admin.cookie, 'PUT')).status, 200);
@@ -100,8 +111,10 @@ test('registration, password reset, session revocation and account moderation', 
 
 test('registered accounts can chat without exposing conversations to other accounts', async t => {
   const links = new Map();
+  const adminPassword = randomTestPassword();
   const server = await createArtVintServer({
-    admin: { email: 'admin@example.com', password: 'Admin!12345' },
+    admin: { email: 'admin@example.com', password: adminPassword },
+    enableDemoLogin: true,
     sendActivation: async (email, link) => links.set(email, link)
   });
   t.after(() => new Promise(resolve => server.close(resolve)));
@@ -110,6 +123,7 @@ test('registered accounts can chat without exposing conversations to other accou
   const origin = `http://127.0.0.1:${server.address().port}`;
   const page = await (await fetch(origin)).text();
   assert.match(page, /name="artvint-api" content="enabled"/);
+  assert.match(page, /name="artvint-demo-login" content="enabled"/);
   assert.match(page, /id="demo-login-options"/);
   assert.doesNotMatch(page, /id="login-role"/);
   assert.match(page, /const initialArtworks = \[\];/);
@@ -126,14 +140,14 @@ test('registered accounts can chat without exposing conversations to other accou
   const demoList = await fetch(origin + '/api/accounts', { headers: { cookie: demoCookie } });
   assert.equal((await demoList.json()).accounts.length, 4);
   const cookies = new Map();
-  const admin = await post('/api/login', { email: 'admin@example.com', password: 'Admin!12345' });
+  const admin = await post('/api/login', { email: 'admin@example.com', password: adminPassword });
   assert.equal(admin.status, 200);
   cookies.set('@admin', admin.headers.get('set-cookie').split(';')[0]);
   const accountList = await fetch(origin + '/api/accounts', { headers: { cookie: cookies.get('@admin') } });
   assert.deepEqual((await accountList.json()).accounts.map(account => account.handle), ['@admin']);
   for (const handle of ['@buyer', '@artist', '@other']) {
     const email = handle.slice(1) + '@example.com';
-    const password = 'Pass!12345';
+    const password = randomTestPassword();
     assert.equal((await post('/api/accounts', { handle, name: handle, email, password })).status, 201);
     const link = new URL(links.get(email));
     const token = new URLSearchParams(link.hash.slice(1)).get('token');
@@ -165,4 +179,34 @@ test('registered accounts can chat without exposing conversations to other accou
   assert.deepEqual(otherThread.messages, []);
   assert.equal((await (await chat('threads', third)).json()).threads.length, 0);
   assert.equal((await (await chat('threads', '@admin')).json()).threads.length, 0);
+});
+
+
+test('demo login is absent by default and HTTPS sessions receive Secure cookies behind a trusted proxy', async t => {
+  const adminPassword = randomTestPassword();
+  const server = await createArtVintServer({
+    admin: { email: 'admin@example.com', password: adminPassword },
+    trustProxy: true
+  });
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const page = await (await fetch(origin)).text();
+  assert.match(page, /name="artvint-demo-login" content="disabled"/);
+  const demo = await fetch(origin + '/api/demo/login', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ handle: '@admin' })
+  });
+  assert.equal(demo.status, 404);
+
+  const login = await fetch(origin + '/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Forwarded-Proto': 'https' },
+    body: JSON.stringify({ email: 'admin@example.com', password: adminPassword })
+  });
+  assert.equal(login.status, 200);
+  assert.match(login.headers.get('set-cookie') || '', /; Secure(?:;|$)/);
+  assert.match(login.headers.get('set-cookie') || '', /HttpOnly/);
+  assert.match(login.headers.get('set-cookie') || '', /SameSite=Lax/);
 });

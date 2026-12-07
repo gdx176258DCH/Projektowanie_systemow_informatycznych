@@ -10,7 +10,7 @@ Copy-Item .env.example .env
 npm start
 ```
 
-Otwórz [ArtVint na localhost](http://127.0.0.1:3000). W trybie serwerowym formularz ma osobne przyciski rejestracji i logowania. Konta, sesje, dane resetu, blokady e-maili i czat zapisują się w SQLite. Katalog, zamówienia i portfolio korzystają z danych lokalnych przeglądarki. Konta utworzone w statycznym demo wymagają rejestracji w backendzie.
+Otwórz [ArtVint na localhost](http://127.0.0.1:3000). W trybie serwerowym formularz ma osobne przyciski rejestracji i logowania. Konta, sesje, dane resetu, blokady e-maili i czat zapisują się w SQLite. Informacja o kategoriach danych i sposobie ich przechowywania jest dostępna pod adresem `/privacy`; przed wdrożeniem produkcyjnym trzeba uzupełnić w niej administratora, podstawy prawne i zatwierdzone okresy retencji. Katalog, zamówienia i portfolio korzystają z danych lokalnych przeglądarki. Konta utworzone w statycznym demo wymagają rejestracji w backendzie.
 
 ## Administrator i poczta
 
@@ -20,13 +20,15 @@ Dla Gmaila ustaw `ART_VINT_SMTP_HOST=smtp.gmail.com`, `ART_VINT_SMTP_PORT=465` i
 
 Alternatywnie ustaw `ART_VINT_SMTP_URL` oraz `ART_VINT_MAIL_FROM` zgodnie z danymi dostawcy SMTP. Na porcie 587 transport wymaga STARTTLS, a dla portu 465 użyj schematu `smtps://`. Po ustawieniu danych sprawdź połączenie bez wysyłania poczty poleceniem `npm.cmd run mail:check` i uruchom ponownie serwer. Link resetujący jest ważny przez 10 minut, a jego użycie zmienia hasło i kończy dotychczasowe sesje konta.
 
-Aby link resetujący działał na urządzeniach użytkowników, ustaw adres udostępnionej strony w `ART_VINT_ORIGIN`. Przy publikacji za proxy HTTPS ustaw `ART_VINT_ORIGIN` na publiczny adres strony bez końcowego ukośnika.
+Aby link resetujący działał na urządzeniach użytkowników, ustaw adres udostępnionej strony w `ART_VINT_ORIGIN`. Przy publikacji za proxy HTTPS ustaw `ART_VINT_ORIGIN` na publiczny adres strony bez końcowego ukośnika. Alternatywnie możesz ustawić `ART_VINT_TRUST_PROXY=true`, ale tylko wtedy, gdy zaufane proxy usuwa nagłówki przekazane przez klienta i samo ustawia `X-Forwarded-Proto`.
 
 ## Dane demonstracyjne
 
+Bezhasłowe logowanie na konta testowe jest domyślnie wyłączone na serwerze. Aby włączyć je wyłącznie na lokalnej lub odizolowanej instancji demonstracyjnej, ustaw `ART_VINT_ENABLE_DEMO_LOGIN=true` w `.env` i uruchom serwer ponownie. Nie włączaj tej opcji na publicznej instancji obsługującej prawdziwe konta.
+
 Po pierwszym otwarciu strony gość widzi 12 przykładowych dzieł (9 dostępnych i 3 sprzedane), 3 portfolio, 3 zamówienia i 2 opinie. Dane są fikcyjne i oznaczone banerem. Zestaw znajduje się w `demo-data.js` i zapisuje się wyłącznie pod kluczami `artvint_demo_clean_*` w localStorage. Nie tworzy zwykłych kont ani sesji.
 
-Kliknij **Zaloguj się** i wybierz konto testowe, bez wpisywania hasła:
+Po włączeniu trybu demo kliknij **Zaloguj się** i wybierz konto testowe, bez wpisywania hasła:
 
 | Konto | Co pokazać |
 | --- | --- |
@@ -51,7 +53,7 @@ Koszyk pobiera rzeczywiste punkty przez backend. InPost udostępnia Paczkomaty, 
 
 Endpointy to `GET /api/pickup-points/inpost`, `GET /api/pickup-points/orlen` i `GET /api/pickup-points/dpd`. Wszystkie przyjmują parametry `q` i `page`. Katalogi InPost i DPD odświeżają się co godzinę, a katalog ORLEN raz na dobę przy kolejnym wyszukiwaniu. Pierwsze pobranie może potrwać dłużej.
 
-InPost i ORLEN nie wymagają klucza. DPD wymaga `ART_VINT_DPD_API_KEY` w `.env`. Klucz do Pickup Services MyPudo wydaje [DPD Polska](https://www.dpd.com/pl/pl/oferta-dla-firm/rozwiazania-it-dpd-polska/implementacja-wtyczek-web-service-dpd-polska/). Po dodaniu klucza uruchom ponownie backend.
+InPost i ORLEN nie wymagają klucza. DPD wymaga `ART_VINT_DPD_API_KEY` w `.env`. Klucz MyPudo jest przekazywany do endpointu DPD jako parametr zapytania wymagany przez bieżącą integrację; kod nie zapisuje pełnego URL w logach i odrzuca przekierowania, aby nie wysłać klucza do innego hosta. Dostawca infrastruktury/proxy może nadal rejestrować adres żądania, dlatego należy ograniczyć logowanie adresów z parametrami i okresowo rotować klucz. Klucz do Pickup Services MyPudo wydaje [DPD Polska](https://www.dpd.com/pl/pl/oferta-dla-firm/rozwiazania-it-dpd-polska/implementacja-wtyczek-web-service-dpd-polska/). Po dodaniu klucza uruchom ponownie backend.
 
 ## API kont
 

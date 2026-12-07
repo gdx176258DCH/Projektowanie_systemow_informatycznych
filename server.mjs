@@ -6,7 +6,6 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { promisify } from 'node:util';
-import { XMLParser } from 'fast-xml-parser';
 
 const derive = promisify(scrypt);
 const secret = () => randomBytes(32).toString('hex');
@@ -34,6 +33,9 @@ const staticFiles = new Map([
   ['/reset-password', ['reset-password.html', 'text/html; charset=utf-8']],
   ['/activate-account', ['activate-account.html', 'text/html; charset=utf-8']],
   ['/style.css', ['style.css', 'text/css; charset=utf-8']],
+  ['/privacy', ['privacy.html', 'text/html; charset=utf-8']],
+  ['/privacy.html', ['privacy.html', 'text/html; charset=utf-8']],
+  ['/security-utils.cjs', ['security-utils.cjs', 'text/javascript; charset=utf-8']],
   ['/demo-data.js', ['demo-data.js', 'text/javascript; charset=utf-8']],
   ['/artist-avatar.svg', ['artist-avatar.svg', 'image/svg+xml']]
 ]);
@@ -103,6 +105,8 @@ async function refreshInPostCatalogue() {
 }
 
 async function refreshOrlenCatalogue() {
+  // Load the ORLEN XML parser only when that external catalogue is requested.
+  const { XMLParser } = await import('fast-xml-parser');
   const method = 'GiveMeAllLocationWithAllDataWithZipCode';
   const response = await fetch(`https://api.orlenpaczka.pl/WebServicePwRProd/WebServicePwR.asmx/${method}`, {
     method: 'POST',
@@ -134,6 +138,8 @@ async function refreshDpdCatalogue(apiKey) {
   url.search = new URLSearchParams({ countryCode: 'POL', key: apiKey });
   const response = await fetch(url, {
     headers: { Accept: 'application/json' },
+    // Do not forward the API key to a different host if the provider redirects.
+    redirect: 'error',
     signal: AbortSignal.timeout(25000)
   });
   if (!response.ok) throw new Error('DPD returned ' + response.status);
@@ -215,7 +221,7 @@ async function readJson(request) {
   }
 }
 
-export async function createArtVintServer({ database = ':memory:', sendReset, sendActivation, origin, admin, demo = false, logger = console } = {}) {
+export async function createArtVintServer({ database = ':memory:', sendReset, sendActivation, origin, admin, demo = false, enableDemoLogin = false, trustProxy = false, logger = console } = {}) {
   if (demo) database = ':memory:';
   if (database !== ':memory:') mkdirSync(dirname(resolve(database)), { recursive: true });
   const db = new DatabaseSync(database);
@@ -317,7 +323,10 @@ export async function createArtVintServer({ database = ':memory:', sendReset, se
   `);
   const unreadNotifications = db.prepare('SELECT count(*) AS count FROM notifications WHERE recipient = ? AND read_at IS NULL');
   const limits = new Map();
-  const demoServer = demo ? null : await createArtVintServer({ demo: true, origin, logger });
+  // Passwordless demo accounts are opt-in. Never expose them on a normal server by default.
+  const demoServer = !demo && enableDemoLogin
+    ? await createArtVintServer({ demo: true, origin, trustProxy, logger })
+    : null;
   const realAccountRoutes = new Set([
     '/api/login', '/api/register', '/api/accounts', '/api/accounts/activate', '/api/accounts/resend-activation',
     '/api/password/reset-request', '/api/password/reset'
@@ -413,7 +422,10 @@ export async function createArtVintServer({ database = ':memory:', sendReset, se
         const content = await readFile(new URL(file, import.meta.url));
         if (file === 'index.html') {
           response.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
-          return response.end(content.toString('utf8').replace('<!-- artvint-api-mode -->', `<meta name="artvint-api" content="enabled">`));
+          const page = content.toString('utf8')
+            .replace('<!-- artvint-api-mode -->', '<meta name="artvint-api" content="enabled">')
+            .replace('<!-- artvint-demo-login -->', `<meta name="artvint-demo-login" content="${demoServer ? 'enabled' : 'disabled'}">`);
+          return response.end(page);
         }
         response.writeHead(200, {
           'Content-Type': type,
@@ -494,13 +506,17 @@ export async function createArtVintServer({ database = ':memory:', sendReset, se
           !(request.method === 'POST' || isAccountUpdate || isAccountDeletion || isEmailUpdate)) {
         throw new HttpError(404, 'Nie znaleziono.');
       }
-      const expectedOrigin = origin || `http://${request.headers.host}`;
+      const forwardedProto = trustProxy && typeof request.headers['x-forwarded-proto'] === 'string'
+        ? request.headers['x-forwarded-proto'].split(',')[0].trim().toLowerCase()
+        : '';
+      const secureRequest = Boolean(request.socket.encrypted) || forwardedProto === 'https' || Boolean(origin?.startsWith('https:'));
+      const expectedOrigin = origin || `${secureRequest ? 'https' : 'http'}://${request.headers.host}`;
       if (request.headers.origin && request.headers.origin !== expectedOrigin) throw new HttpError(403, 'Niedozwolone źródło żądania.');
       const body = isAccountDeletion ? {} : await readJson(request);
       const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
       const handle = typeof body.handle === 'string' ? body.handle.trim().toLowerCase() : '';
       const cookie = (value, ttl, switching = false) => {
-        const attributes = `Path=/; HttpOnly; SameSite=Lax${expectedOrigin.startsWith('https:') ? '; Secure' : ''}`;
+        const attributes = `Path=/; HttpOnly; SameSite=Lax${secureRequest ? '; Secure' : ''}`;
         const current = `${cookieName}=${value}; ${attributes}; Max-Age=${ttl}`;
         const other = demo ? normalCookie : demoCookie;
         response.setHeader('Set-Cookie', switching ? [current, `${other}=; ${attributes}; Max-Age=0`] : current);
@@ -753,7 +769,7 @@ export async function createArtVintServer({ database = ':memory:', sendReset, se
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { ART_VINT_SMTP_URL, ART_VINT_SMTP_HOST, ART_VINT_SMTP_PORT = '465', ART_VINT_SMTP_USER, ART_VINT_SMTP_PASSWORD,
     ART_VINT_MAIL_FROM, ART_VINT_ADMIN_EMAIL, ART_VINT_ADMIN_PASSWORD, ART_VINT_DB,
-    ART_VINT_ORIGIN, HOST = '127.0.0.1', PORT = '3000' } = process.env;
+    ART_VINT_ORIGIN, ART_VINT_ENABLE_DEMO_LOGIN, ART_VINT_TRUST_PROXY, HOST = '127.0.0.1', PORT = '3000' } = process.env;
   let sendReset;
   let sendActivation;
   const smtpPassword = ART_VINT_SMTP_HOST === 'smtp.gmail.com'
@@ -807,6 +823,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const server = await createArtVintServer({
       database: ART_VINT_DB || 'data/artvint.sqlite',
       origin: ART_VINT_ORIGIN,
+      enableDemoLogin: ART_VINT_ENABLE_DEMO_LOGIN === 'true',
+      trustProxy: ART_VINT_TRUST_PROXY === 'true',
       admin: ART_VINT_ADMIN_EMAIL && ART_VINT_ADMIN_PASSWORD ? { email: ART_VINT_ADMIN_EMAIL, password: ART_VINT_ADMIN_PASSWORD } : undefined,
       sendReset,
       sendActivation

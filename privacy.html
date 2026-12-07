@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informacja o danych i prywatności — ArtVint</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f9f8f6; color: #292524; margin: 0; }
+    main { max-width: 860px; margin: 3rem auto; padding: 2rem; background: white; border: 1px solid #e7e5e4; border-radius: 1.25rem; }
+    h1 { font-size: 2rem; margin-top: 0; } h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+    p, li { line-height: 1.65; } .notice { padding: 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: .75rem; }
+    a { color: #0f766e; } code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Wróć do ArtVint</a></p>
+  <h1>Informacja o danych i prywatności</h1>
+  <p class="notice"><strong>Wersja demonstracyjna projektu.</strong> Ten dokument opisuje obecny sposób działania prototypu. Przed udostępnieniem produkcyjnym właściciel platformy musi uzupełnić dane administratora, podstawy prawne, dane kontaktowe, listę dostawców i zatwierdzone okresy retencji. Ta informacja nie zastępuje zatwierdzonej polityki prywatności.</p>
+
+  <h2>1. Kto odpowiada za dane?</h2>
+  <p>Administrator danych: <strong>[do uzupełnienia przez zespół/właściciela projektu]</strong>. Kontakt w sprawach danych: <strong>[do uzupełnienia]</strong>. Nie należy publikować wersji produkcyjnej z tymi polami niewypełnionymi.</p>
+
+  <h2>2. Jakie dane przetwarza wersja serwerowa?</h2>
+  <ul>
+    <li>dane konta: nick, nazwa wyświetlana i adres e-mail;</li>
+    <li>hasło: nie jest zapisywane w postaci jawnej — serwer przechowuje sól i skrót hasła;</li>
+    <li>dane techniczne sesji: skrót tokenu sesyjnego i termin jego wygaśnięcia;</li>
+    <li>wiadomości czatu: nadawca, odbiorca, treść, kontekst i czas wysłania;</li>
+    <li>powiadomienia związane z wiadomościami i demonstracyjnymi zamówieniami;</li>
+    <li>adresy e-mail zablokowane przez administratora oraz identyfikatory usuniętych kont;</li>
+    <li>tymczasowe skróty tokenów aktywacyjnych i resetowania hasła.</li>
+  </ul>
+  <p>Dane serwerowe są przechowywane w bazie SQLite skonfigurowanej dla instancji ArtVint.</p>
+
+  <h2>3. Dane zapisywane w przeglądarce</h2>
+  <p>Katalog, portfolio, zamówienia demonstracyjne, opinie i lokalne wiadomości są zapisywane w pamięci <code>localStorage</code> przeglądarki. W trybie działającym wyłącznie w przeglądarce mogą być tam także zapisane dane konta używane do lokalnego logowania, w tym sól i skrót hasła. Dane te nie są automatycznie synchronizowane z serwerem. Osoba korzystająca z urządzenia lub mająca dostęp do profilu przeglądarki może uzyskać dostęp do tych danych; nie należy używać tego trybu do prawdziwych danych ani prawdziwych haseł.</p>
+
+  <h2>4. Cele działania</h2>
+  <p>Dane są używane do obsługi kont i logowania, aktywacji i resetowania hasła, komunikacji użytkowników, moderacji, powiadomień oraz prezentacji i obsługi funkcji demonstracyjnych katalogu i zamówień. Podstawy prawne dla rzeczywistej usługi musi określić jej administrator przed uruchomieniem produkcyjnym — nie są one rozstrzygane przez ten prototyp.</p>
+
+  <h2>5. Okresy przechowywania widoczne w kodzie</h2>
+  <ul>
+    <li>sesja logowania: maksymalnie 24 godziny;</li>
+    <li>token resetowania hasła: 10 minut;</li>
+    <li>link aktywacyjny konta: 24 godziny;</li>
+    <li>wiadomości czatu: są usuwane po usunięciu konta nadawcy lub odbiorcy (relacje bazy używają usuwania kaskadowego);</li>
+    <li>powiadomienia: są usuwane wraz z kontem odbiorcy; usunięcie konta nadawcy usuwa powiązanie nadawcy, ale nie musi usuwać samego powiadomienia;</li>
+    <li>zablokowane adresy e-mail i znaczniki usuniętych kont: pozostają do czasu ręcznej zmiany/usunięcia lub ponownej rejestracji odpowiedniego nicku.</li>
+  </ul>
+  <p>Ostatnie dwa punkty nie mają obecnie automatycznego terminu usuwania. Zespół musi zatwierdzić i wdrożyć docelową politykę retencji przed produkcją.</p>
+
+  <h2>6. Usługi zewnętrzne</h2>
+  <p>W zależności od konfiguracji instancja może korzystać z serwera SMTP do wysyłania wiadomości aktywacyjnych i resetujących oraz z usług operatorów punktów odbioru (InPost, ORLEN Paczka i DPD Pickup) do pobierania katalogów punktów. Strona ładuje również zasoby interfejsu i fonty z zewnętrznych usług CDN (Tailwind CDN, cdnjs, Google Fonts), a przykładowe zdjęcia z Unsplash. Przeglądarka nawiązuje z tymi usługami połączenia, co może ujawniać im standardowe dane techniczne połączenia. Dane i zakres przekazywany dostawcom trzeba potwierdzić z ich aktualnymi warunkami oraz konfiguracją wdrożenia.</p>
+
+  <h2>7. Prawa osób, których dane dotyczą</h2>
+  <p>Przed użyciem produkcyjnym administrator powinien podać kanał kontaktu i procedurę obsługi żądań dostępu, sprostowania, usunięcia, ograniczenia, przenoszenia danych i sprzeciwu — w zakresie mającym zastosowanie. Prototyp nie zapewnia jeszcze pełnego panelu realizacji tych praw.</p>
+
+  <p><strong>Data aktualizacji opisu:</strong> 7 grudnia 2026 r. (opis techniczny prototypu; nie jest to potwierdzenie zgodności prawnej).</p>
+</main>
+</body>
+</html>
