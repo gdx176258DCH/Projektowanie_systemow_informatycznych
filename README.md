@@ -92,3 +92,5 @@ Testy znajdują się w `server.test.mjs`, `demo-data.test.mjs`, `security-utils.
 GitHub Actions w `.github/workflows/ci.yml` uruchamia `npm ci` oraz `npm test` dla każdego `push` i `pull_request`. Wynik zdalnego CI można potwierdzić w zakładce **Actions** repozytorium po wypchnięciu zmian.
 
 Strategia i mapowanie testów na backlog znajdują się w [`docs/04-strategia-testow.md`](docs/04-strategia-testow.md). Krytyczna ocena szkicu testu AI: [`docs/04-przeglad-testu-ai.md`](docs/04-przeglad-testu-ai.md).
+
+Scenariusze testów użyteczności, przegląd dostępności i lista wstępnych poprawek: [`docs/05-testy-uzytecznosci.md`](docs/05-testy-uzytecznosci.md). Arkusze dwóch sesji: [`docs/05-arkusz-obserwacji.md`](docs/05-arkusz-obserwacji.md). Testy regresyjne dostępności są w `usability-a11y.test.mjs` i są uruchamiane przez `npm test`.
