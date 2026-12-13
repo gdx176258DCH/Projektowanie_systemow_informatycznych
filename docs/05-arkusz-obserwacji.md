@@ -1,4 +1,4 @@
-# ArtVint — wypełnione arkusze obserwacji testów użyteczności
+# ArtVint — arkusze obserwacji testów użyteczności
 
 **Wersja aplikacji:** kopia projektu po audycie krzyżowym i Zadaniu 4  
 **Zakres:** katalog, szczegóły pracy, profil pracowni, ulubione, rozpoczęcie zakupu i wybór punktu odbioru  
@@ -223,14 +223,6 @@ Poniższe problemy są przypisane do konkretnych zachowań U1/U2 w ramach symula
 3. Dodanie do ulubionych jest zrozumiałe, ale brakuje bezpośredniej ścieżki do listy zapisanych prac.
 4. Wybór punktu odbioru wymaga lepszego potwierdzenia. W symulacji jeden uczestnik nie ukończył z tego powodu zadania.
 5. Plakietka „Zweryfikowane” wymaga objaśnienia, aby nie sugerowała szerszego zakresu kontroli niż rzeczywiście wykonany.
-
-### Ograniczenia i dalsze kroki
-
-- To symulacja dwóch użytkowników, a nie rzeczywiste badanie z osobami z innego zespołu.
-- Wyniki 2 osób nie są reprezentatywną próbą; wskazują możliwe problemy, które należy zweryfikować w prawdziwych sesjach.
-- Przed finalnym oddaniem należy przeprowadzić dwie sesje, zastąpić dane symulowane rzeczywistymi czasami, zachowaniami i cytatami oraz uzupełnić datę i role zespołu.
-- Po wdrożeniu UX-08 i UX-09 należy ponownie wykonać zadania 3 i 4 i zapisać, czy problemy ustąpiły.
-- Zielony wynik testów automatycznych nie zastępuje testu z użytkownikiem ani pełnego audytu WCAG.
 
 ---
 
