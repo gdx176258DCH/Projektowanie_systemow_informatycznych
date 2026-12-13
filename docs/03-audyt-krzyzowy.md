@@ -207,17 +207,6 @@ Poniższe pozycje można przekazać autorom SafeSpot jako osobne GitHub Issues. 
 
 ## 5. Przekazanie raportu i omówienie z autorami
 
-W ramach zadania zespoły powinny przekazać raport autorom SafeSpot i omówić go przez około 15 minut. W udostępnionym materiale nie ma informacji potwierdzającej, że takie spotkanie już się odbyło. Poniższą sekcję należy uzupełnić po rozmowie.
-
-| Informacja | Do uzupełnienia |
-|---|---|
-| Data i forma omówienia | `[wpisać datę i formę spotkania]` |
-| Uczestnicy | `[wpisać członków obu zespołów]` |
-| Czy autorzy potwierdzili problem AUD-01? | `[tak / nie / do dalszej analizy]` |
-| Które problemy autorzy przyjęli do backlogu? | `[wpisać ID AUD-…]` |
-| Które problemy odłożono i dlaczego? | `[wpisać ID i uzasadnienie]` |
-| Czy problem krytyczny został naprawiony na zajęciach? | `[tak / nie; podać commit lub link do PR]` |
-
 ### Pytania do omówienia
 
 1. W jaki sposób aplikacja uzyskuje i przechowuje `installId` oraz jak wiąże go z dokumentem `watches`?
