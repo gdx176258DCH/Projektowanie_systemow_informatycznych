@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>ArtVint × ASP — Oferta przetargowa (Wariant D · v2 Swiss Editorial)</title>
+<style>
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border-radius: 0px !important;
+  }
+
+  :root {
+    --paper: #FAFAFA;
+    --white: #FFFFFF;
+    --ink: #09090B;
+    --ink-2: #27272A;
+    --muted: #52525B;
+    --rule: #18181B;
+    --rule-soft: #D4D4D8;
+    --signal: #DC2626;
+    --signal-tint: #FEF2F2;
+    --grid-bg: #F4F4F5;
+  }
+
+  html, body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .mono {
+    font-family: "Consolas", "SFMono-Regular", "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Running top bar (Swiss dossier chrome) */
+  .topbar {
+    height: 44px;
+    border-bottom: 1.5px solid var(--ink);
+    display: grid;
+    grid-template-columns: 180px 1fr 220px 110px;
+    align-items: stretch;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--white);
+  }
+
+  .topbar > div {
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    border-right: 1px solid var(--rule-soft);
+  }
+
+  .topbar > div:last-child {
+    border-right: none;
+    justify-content: flex-end;
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .topbar .red-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--signal);
+    margin-right: 8px;
+  }
+
+  /* Main canvas */
+  .canvas {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 42px 24px 42px;
+    position: relative;
+  }
+
+  .head-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 20px;
+    align-items: end;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+
+  .sec-num {
+    font-family: "Consolas", monospace;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 0.85;
+    color: var(--signal);
+    letter-spacing: -0.04em;
+  }
+
+  .head-kicker {
+    font-family: "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  h2.title {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  /* Bottom strip */
+  .botbar {
+    height: 32px;
+    border-top: 1px solid var(--rule-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 42px;
+    font-family: "Consolas", monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    background: var(--paper);
+  }
+
+  /* COVER SLIDE — Stark Swiss Poster */
+  .cover {
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 790px 490px;
+    height: 720px;
+  }
+
+  .cover-left {
+    padding: 48px 54px 40px 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 2px solid var(--ink);
+  }
+
+  .cover-brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 14px;
+    font-family: "Consolas", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cover-title {
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+
+  .cover-title .x-mark {
+    color: var(--signal);
+  }
+
+  .cover-sub {
+    font-size: 19px;
+    line-height: 1.42;
+    color: var(--ink-2);
+    max-width: 600px;
+    margin-top: 22px;
+    border-left: 4px solid var(--signal);
+    padding-left: 16px;
+  }
+
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1.5px solid var(--ink);
+    padding-top: 14px;
+    gap: 18px;
+  }
+
+  .cover-meta-label {
+    font-family: "Consolas", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cover-right {
+    background: var(--ink);
+    color: var(--white);
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+  }
+
+  .cover-stat {
+    padding: 28px 40px;
+    border-bottom: 1px solid #3F3F46;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .cover-stat:last-child {
+    border-bottom: none;
+    background: var(--signal);
+  }
+
+  .cover-stat-num {
+    font-family: "Consolas", monospace;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .cover-stat-lbl {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #D4D4D8;
+    margin-top: 8px;
+  }
+
+  .cover-stat:last-child .cover-stat-lbl {
+    color: #FEE2E2;
+  }
+
+  /* Hairline structural grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .grid-2-ruled {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .grid-3-ruled {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border: 1.5px solid var(--ink);
+    background: var(--white);
+  }
+
+  .cell {
+    padding: 18px 20px;
+    border-right: 1px solid var(--rule-soft);
+  }
+
+  .cell:last-child {
+    border-right: none;
+  }
+
+  .cell-ink {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .cell-red {
+    background: var(--signal);
+    color: var(--white);
+  }
+
+  .cell-soft {
+    background: var(--grid-bg);
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: "Consolas", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border: 1px solid var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .tag-ink {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .tag-red {
+    background: var(--signal);
+    color: var(--white);
+    border-color: var(--signal);
+  }
+
+  .tag-white {
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .item-list li {
+    font-size: 13.1px;
+    line-height: 1.4;
+    padding-left: 18px;
+    position: relative;
+    color: var(--ink-2);
+  }
+
+  .item-list li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+    color: var(--signal);
+  }
+
+  .item-list.ink-li li::before {
+    color: var(--ink);
+  }
+
+  .item-list.muted-li li::before {
+    color: #71717A;
+  }
+
+  /* Tables */
+  table.swiss {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.6px;
+    background: var(--white);
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  table.swiss th {
+    font-family: "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--grid-bg);
+    color: var(--ink);
+  }
+
+  table.swiss td {
+    padding: 8.5px 12px;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+    line-height: 1.38;
+  }
+
+  table.swiss tr:last-child td {
+    border-bottom: none;
+  }
+
+  table.swiss tr.row-total td {
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 700;
+    border-top: 2px solid var(--ink);
+  }
+
+  table.swiss tr.row-red td {
+    background: var(--signal-tint);
+    font-weight: 600;
+  }
+
+  .num {
+    text-align: right;
+    white-space: nowrap;
+    font-family: "Consolas", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ctr { text-align: center; }
+
+  /* WBS horizontal bars */
+  .wbs-row {
+    display: grid;
+    grid-template-columns: 238px 1fr 112px;
+    align-items: center;
+    gap: 12px;
+    padding: 5.5px 0;
+    border-bottom: 1px solid #E4E4E7;
+    font-size: 12.2px;
+  }
+
+  .wbs-row:last-child { border-bottom: none; }
+
+  .wbs-track {
+    height: 14px;
+    background: #E4E4E7;
+  }
+
+  .wbs-bar {
+    height: 100%;
+    background: var(--ink);
+  }
+
+  .wbs-bar.signal { background: var(--signal); }
+  .wbs-bar.mid { background: #52525B; }
+
+  /* Gantt */
+  table.gantt {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    background: var(--white);
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  table.gantt th {
+    font-family: "Consolas", monospace;
+    font-size: 10.5px;
+    padding: 5px 2px;
+    border-bottom: 1.5px solid var(--ink);
+    border-right: 1px solid #E4E4E7;
+    background: var(--grid-bg);
+    text-align: center;
+  }
+
+  table.gantt th.left {
+    text-align: left;
+    padding-left: 10px;
+    width: 280px;
+  }
+
+  table.gantt td {
+    height: 20px;
+    padding: 2px 1px;
+    border-bottom: 1px solid #ECECEC;
+    border-right: 1px solid #F1F1F3;
+    text-align: center;
+  }
+
+  table.gantt td.name {
+    text-align: left;
+    padding-left: 10px;
+    padding-right: 6px;
+    font-size: 11.2px;
+    white-space: nowrap;
+  }
+
+  .gb {
+    height: 11px;
+    background: var(--ink);
+    margin: 0 1px;
+  }
+
+  .gb.red { background: var(--signal); }
+  .gb.gray { background: #71717A; }
+
+  .ms-sq {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: var(--signal);
+  }
+
+  .score-box {
+    display: inline-block;
+    width: 34px;
+    padding: 3px 0;
+    font-family: "Consolas", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .score-box.hi {
+    background: var(--signal);
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 00: COVER ==================== -->
+<section class="slide cover">
+  <div class="cover-left">
+    <div class="cover-brand">
+      <span>DOKUMENT OFERTOWY · WARIANT D</span>
+      <span style="color:var(--signal);">PRZETARG / 2026</span>
+    </div>
+
+    <div>
+      <div class="cover-title">
+        ARTVINT<br>
+        <span class="x-mark">×</span> ASP
+      </div>
+      <p class="cover-sub">
+        Oferta wdrożenia pełnej wersji produkcyjnej platformy
+        do prezentacji, weryfikacji autentyczności i sprzedaży prac studentów
+        publicznej uczelni artystycznej.
+      </p>
+    </div>
+
+    <div class="cover-meta-grid">
+      <div>
+        <div class="cover-meta-label">Zamawiający (symulacja)</div>
+        <div class="cover-meta-val">Publiczna uczelnia artystyczna</div>
+      </div>
+      <div>
+        <div class="cover-meta-label">Baza technologiczna</div>
+        <div class="cover-meta-val">Prototyp ArtVint (MVP)</div>
+      </div>
+      <div>
+        <div class="cover-meta-label">Model realizacji</div>
+        <div class="cover-meta-val">Hybrydowy · 4 odbiory</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-right">
+    <div class="cover-stat">
+      <div class="cover-stat-num">212 165</div>
+      <div class="cover-stat-lbl">Cena końcowa netto (PLN · 12 mies.)</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">105 OD</div>
+      <div class="cover-stat-lbl">Pracochłonność wdrożenia (WBS)</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">14 TYG.</div>
+      <div class="cover-stat-lbl">Czas do Go-Live (M1 → M4)</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">99,5%</div>
+      <div class="cover-stat-lbl">Gwarantowane SLA (uptime / mies.)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 01: ZAMAWIAJĄCY I ZAŁOŻENIA ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <div><span class="red-dot"></span>ARTVINT × ASP</div>
+    <div>OPIS PRZEDMIOTU ZAMÓWIENIA</div>
+    <div class="mono">WARIANT D · PRZETARG</div>
+    <div class="mono">01 / 09</div>
+  </div>
+
+  <div class="canvas">
+    <div class="head-row">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="head-kicker">Zamawiający, role i założenia brzegowe</div>
+        <h2 class="title">Potrzeby uczelni artystycznej</h2>
+      </div>
+    </div>
+
+    <div class="grid-2-ruled" style="margin-bottom: 22px;">
+      <div class="cell" style="padding-left:0;">
+        <span class="tag tag-ink">Cele zamawiającego</span>
+        <ul class="item-list" style="gap:11px; margin-top:4px;">
+          <li><strong>Oficjalne portfolio („Pracownie”):</strong> dorobek studentów i absolwentów z podziałem na wydziały, kierunki i wystawy.</li>
+          <li><strong>Weryfikacja autentyczności:</strong> dokumentacja procesu tworzenia (<strong>WIP</strong>), akceptacja opiekuna pracowni i certyfikat z kodem QR.</li>
+          <li><strong>Kanał sprzedaży i kontaktu:</strong> katalog, negocjacje cenowe, zamówienia <em>custom</em>, rezerwacje na targach oraz automaty paczkowe.</li>
+          <li><strong>Wymogi sektora publicznego:</strong> centralna baza danych, RBAC, RODO, <strong>WCAG 2.1 AA</strong>, backupy i formalne SLA.</li>
+        </ul>
+      </div>
+      <div class="cell cell-soft">
+        <span class="tag">Role użytkowników (RBAC)</span>
+        <ul class="item-list ink-li" style="gap:11px; margin-top:4px;">
+          <li><strong>Gość / Kupujący:</strong> katalog, ulubione, czat, zakup, negocjacje, zamówienia custom, opinie.</li>
+          <li><strong>Student / Artysta:</strong> portfolio, publikacja prac z WIP, obsługa sprzedaży i wystaw.</li>
+          <li><strong>Opiekun / Kurator:</strong> weryfikacja autorstwa, akceptacja prac, odznaka weryfikacji.</li>
+          <li><strong>Administrator uczelni:</strong> role, blokady, wydarzenia, zgłoszenia, audit log, RODO.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3-ruled">
+      <div class="cell">
+        <span class="tag tag-red">Założenie 01</span>
+        <div style="font-size:15px; font-weight:800; margin-bottom:6px;">Model rozliczeń</div>
+        <p style="font-size:13px; line-height:1.42; color:var(--ink-2);">Sprzedaż obsługuje <strong>galeria / fundacja przy uczelni lub operator płatności</strong> (split/escrow). System nie prowadzi księgowości podatkowej ani umów praw autorskich.</p>
+      </div>
+      <div class="cell">
+        <span class="tag tag-ink">Założenie 02</span>
+        <div style="font-size:15px; font-weight:800; margin-bottom:6px;">Weryfikacja bez ML</div>
+        <p style="font-size:13px; line-height:1.42; color:var(--ink-2);">W v1.0 autentyczność ocenia <strong>człowiek</strong> (opiekun/kurator) w oparciu o WIP i kontrolę jakości zdjęcia — bez ryzykownego detektora AI (AI Act).</p>
+      </div>
+      <div class="cell">
+        <span class="tag">Założenie 03</span>
+        <div style="font-size:15px; font-weight:800; margin-bottom:6px;">Format v1.0</div>
+        <p style="font-size:13px; line-height:1.42; color:var(--ink-2);">Responsywna aplikacja webowa (<strong>RWD</strong>), język polski, waluta <strong>PLN</strong>. Aplikacje natywne iOS/Android oraz inne języki są poza zakresem.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="botbar">
+    <span></span>
+    <span>DOKUMENT OFERTOWY · ARTVINT × ASP</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 02: ZAKRES ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <div><span class="red-dot"></span>ARTVINT × ASP</div>
+    <div>ZAKRES OFERTY (8 MODUŁÓW)</div>
+    <div class="mono">WARIANT D · PRZETARG</div>
+    <div class="mono">02 / 09</div>
+  </div>
+
+  <div class="canvas">
+    <div class="head-row">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="head-kicker">Granica zakresu produktu</div>
+        <h2 class="title">MVP vs. wersja produkcyjna vs. poza zakresem</h2>
+      </div>
+    </div>
+
+    <div class="grid-3-ruled" style="flex:1;">
+      <div class="cell" style="background: var(--white);">
+        <span class="tag tag-ink">Już w MVP · ArtVint</span>
+        <ul class="item-list ink-li" style="gap:11px; margin-top:8px;">
+          <li><strong>Konta (SQLite):</strong> rejestracja z aktywacją e-mail, logowanie, reset hasła, sesje w ciasteczkach, panel <code>@admin</code>.</li>
+          <li><strong>Katalog i Pracownie:</strong> kategorie, wyszukiwanie, ulubione, profile twórców, historia wystaw.</li>
+          <li><strong>Karta dzieła:</strong> wizualizator ścienny z doborem ramy, certyfikat autentyczności do wydruku.</li>
+          <li><strong>Moderacja:</strong> blokada zdjęć niskiej jakości (np. 80×80 px), stany weryfikacji.</li>
+          <li><strong>Kontakt i transakcje:</strong> negocjacje, zamówienia <em>custom</em>, czat i powiadomienia (SQLite), opinie.</li>
+          <li><strong>Dostawa (proxy):</strong> punkty InPost, ORLEN Paczka, DPD Pickup.</li>
+        </ul>
+      </div>
+
+      <div class="cell" style="background: var(--signal-tint);">
+        <span class="tag tag-red">Do dobudowania · prod.</span>
+        <ul class="item-list" style="gap:11px; margin-top:8px;">
+          <li><strong>Migracja DB + media:</strong> przeniesienie katalogu, portfolio, zamówień i opinii z <code>localStorage</code> do <strong>PostgreSQL</strong> + S3 i backupy.</li>
+          <li><strong>RBAC + SSO:</strong> 4 role uczelniane, weryfikacja domeną / CAS / OIDC, audit log.</li>
+          <li><strong>Galeria WIP + QR:</strong> dokumentacja procesu tworzenia, workflow opiekuna, QR na certyfikacie.</li>
+          <li><strong>Kalendarz wystaw:</strong> targi/dyplomy z rezerwacją dzieła do obejrzenia na żywo.</li>
+          <li><strong>Płatności i kurierzy:</strong> BLIK/karta/przelew, webhooki, zwroty, etykiety, eksport księgowy.</li>
+          <li><strong>Zgodność i start:</strong> <strong>WCAG 2.1 AA</strong>, OWASP, SSE/e-mail, RODO, CI/CD, import 100 prac, szkolenie.</li>
+        </ul>
+      </div>
+
+      <div class="cell cell-soft">
+        <span class="tag">Poza zakresem · Out</span>
+        <ul class="item-list muted-li" style="gap:11px; margin-top:8px;">
+          <li><strong>Natywne aplikacje iOS / Android</strong> (zastępuje wersja web RWD).</li>
+          <li><strong>Księgowość i prawo:</strong> pełne faktury VAT uczelni, PIT/CIT, umowy przeniesienia praw autorskich.</li>
+          <li><strong>Automatyczny detektor AI (ML)</strong> do oznaczania prac (możliwy etap v2.0).</li>
+          <li><strong>Fizyczna logistyka i szkody:</strong> pakowanie, nadanie i ubezpieczenie paczek.</li>
+          <li><strong>Wielojęzyczność</strong> i sprzedaż poza Polską.</li>
+          <li><strong>Bieżąca moderacja treści</strong> po wdrożeniu (kuratorzy uczelni).</li>
+          <li><strong>Migracja starych Exceli</strong> poza importem do 100 prac z CSV.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:16px; border-top:2px solid var(--ink); padding-top:10px; display:flex; justify-content:space-between; font-size:12.5px;">
+      <span><strong>Logika przetargowa:</strong> wykorzystujemy działający prototyp i jawnie odcinamy kosztowne dodatki poza wersją v1.0.</span>
+      <span class="mono" style="color:var(--signal); font-weight:700;">8 MODUŁÓW → 12 PAKIETÓW WBS</span>
+    </div>
+  </div>
+
+  <div class="botbar">
+    <span></span>
+    <span>DOKUMENT OFERTOWY · ARTVINT × ASP</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 03: STRESZCZENIE I CENA ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <div><span class="red-dot"></span>ARTVINT × ASP</div>
+    <div>STRESZCZENIE OFERTY I CENA</div>
+    <div class="mono">WARIANT D · PRZETARG</div>
+    <div class="mono">03 / 09</div>
+  </div>
+
+  <div class="canvas">
+    <div class="head-row">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="head-kicker">Executive Summary · pakiet 12 miesięcy</div>
+        <h2 class="title">Cena końcowa i struktura budżetu</h2>
+      </div>
+    </div>
+
+    <div class="grid-3-ruled" style="margin-bottom:20px; grid-template-columns: 1.3fr 1fr 0.7fr 0.7fr;">
+      <div class="cell cell-ink">
+        <div class="cover-meta-label" style="color:#A1A1AA;">Cena końcowa netto</div>
+        <div class="mono" style="font-size:38px; font-weight:700; line-height:1.05; margin-top:4px;">212 165 zł</div>
+      </div>
+      <div class="cell cell-red">
+        <div class="cover-meta-label" style="color:#FEE2E2;">Cena brutto (VAT 23%)</div>
+        <div class="mono" style="font-size:31px; font-weight:700; line-height:1.15; margin-top:6px;">260 962,95 zł</div>
+      </div>
+      <div class="cell">
+        <div class="cover-meta-label">Pracochłonność</div>
+        <div class="mono" style="font-size:30px; font-weight:700; margin-top:6px;">105 od</div>
+      </div>
+      <div class="cell">
+        <div class="cover-meta-label">Do Go-Live</div>
+        <div class="mono" style="font-size:30px; font-weight:700; margin-top:6px;">14 tyg.</div>
+      </div>
+    </div>
+
+    <!-- Sharp stacked proportion bar -->
+    <div style="margin-bottom:18px;">
+      <div style="display:flex; height:28px; border:1.5px solid var(--ink);">
+        <div style="width:71.2%; background:var(--ink); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;" class="mono">PRACA 71,2%</div>
+        <div style="width:13.6%; background:#52525B; color:#fff; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center;" class="mono">SLA 13,6%</div>
+        <div style="width:10.7%; background:var(--signal); color:#fff; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center;" class="mono">REZ. 10,7%</div>
+        <div style="width:4.5%; background:#A1A1AA;" title="INFRA 4,5%"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:6px;" class="mono">
+        <span>■ PRACA: 151 100 zł</span>
+        <span style="color:#52525B;">■ SLA 12M: 28 800 zł</span>
+        <span style="color:var(--signal);">■ REZERWA 15%: 22 665 zł</span>
+        <span style="color:#71717A;">■ INFRA UE 12M: 9 600 zł</span>
+      </div>
+    </div>
+
+    <table class="swiss">
+      <thead>
+        <tr>
+          <th style="width:280px;">Pozycja</th>
+          <th>Podstawa kalkulacji / założenie</th>
+          <th class="num" style="width:150px;">Netto (PLN)</th>
+          <th class="num" style="width:80px;">Udział</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>01. Praca wdrożeniowa</strong></td>
+          <td>12 pakietów WBS (105 od), średnia stawka ważona 1 439,05 zł/od</td>
+          <td class="num">151 100,00</td>
+          <td class="num">71,2%</td>
+        </tr>
+        <tr>
+          <td><strong>02. Infrastruktura chmurowa (12 m.)</strong></td>
+          <td>Region UE: serwer aplikacji + zarządzany PostgreSQL + S3 + SSL/CDN + backup (800 zł/mies.)</td>
+          <td class="num">9 600,00</td>
+          <td class="num">4,5%</td>
+        </tr>
+        <tr>
+          <td><strong>03. Utrzymanie i SLA (12 m.)</strong></td>
+          <td>Wsparcie operacyjne, łatki bezpieczeństwa, monitoring, drobne poprawki (2 400 zł/mies.)</td>
+          <td class="num">28 800,00</td>
+          <td class="num">13,6%</td>
+        </tr>
+        <tr class="row-red">
+          <td><strong>04. Rezerwa na ryzyko (15%)</strong></td>
+          <td>15% pracy wdrożeniowej (151 100 × 0,15); uruchamiana wyłącznie za zgodą Uczelni</td>
+          <td class="num">22 665,00</td>
+          <td class="num">10,7%</td>
+        </tr>
+        <tr class="row-total">
+          <td>RAZEM NETTO</td>
+          <td>VAT 23%: 48 797,95 zł · prowizje płatności i przesyłki zmienne po stronie Uczelni</td>
+          <td class="num">212 165,00</td>
+          <td class="num">100,0%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="botbar">
+    <span></span>
+    <span>DOKUMENT OFERTOWY · ARTVINT × ASP</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 04: WBS & NAJWIĘKSZA POZYCJA ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <div><span class="red-dot"></span>ARTVINT × ASP</div>
+    <div>WBS I NAJWIĘKSZA POZYCJA</div>
+    <div class="mono">WARIANT D · PRZETARG</div>
+    <div class="mono">04 / 09</div>
+  </div>
+
+  <div class="canvas">
+    <div class="head-row">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="head-kicker">Rozbicie pracochłonności · 12 pakietów (105 od)</div>
+        <h2 class="title">Największa pozycja: migracja danych (WBS 2.1)</h2>
+      </div>
+    </div>
+
+    <div class="grid-2-ruled" style="flex:1; border-bottom:none; align-items:start;">
+      <div class="cell" style="padding:14px 24px 0 0;">
+        <div class="wbs-row"><span><strong>2.1 Migracja DB (PG) + API</strong></span><div class="wbs-track"><div class="wbs-bar signal" style="width:100%;"></div></div><span class="num"><strong>25 900</strong> · 17 od</span></div>
+        <div class="wbs-row"><span><strong>7.1 Płatności online + eksport</strong></span><div class="wbs-track"><div class="wbs-bar" style="width:67.6%;"></div></div><span class="num">17 500 · 12 od</span></div>
+        <div class="wbs-row"><span>3.1 RBAC + SSO + audit log</span><div class="wbs-track"><div class="wbs-bar mid" style="width:57.9%;"></div></div><span class="num">15 000 · 10 od</span></div>
+        <div class="wbs-row"><span>9.1 WCAG 2.1 AA + OWASP + testy</span><div class="wbs-track"><div class="wbs-bar mid" style="width:52.9%;"></div></div><span class="num">13 700 · 10 od</span></div>
+        <div class="wbs-row"><span>1.1 Analiza, OPZ, makiety, arch.</span><div class="wbs-track"><div class="wbs-bar mid" style="width:50.2%;"></div></div><span class="num">13 000 · 9 od</span></div>
+        <div class="wbs-row"><span>5.1 Galeria WIP + QR certyfikat</span><div class="wbs-track"><div class="wbs-bar mid" style="width:42.9%;"></div></div><span class="num">11 100 · 8 od</span></div>
+        <div class="wbs-row"><span>7.2 Etykiety kurierskie + statusy</span><div class="wbs-track"><div class="wbs-bar mid" style="width:39.0%;"></div></div><span class="num">10 100 · 7 od</span></div>
+        <div class="wbs-row"><span>6.1 Kalendarz wystaw + rezerw.</span><div class="wbs-track"><div class="wbs-bar mid" style="width:37.8%;"></div></div><span class="num">9 800 · 7 od</span></div>
+        <div class="wbs-row"><span>4.1 Katalog, filtry, kolekcje, SEO</span><div class="wbs-track"><div class="wbs-bar mid" style="width:37.5%;"></div></div><span class="num">9 700 · 7 od</span></div>
+        <div class="wbs-row"><span>2.2 Magazyn mediów S3 + backup</span><div class="wbs-track"><div class="wbs-bar mid" style="width:33.6%;"></div></div><span class="num">8 700 · 6 od</span></div>
+        <div class="wbs-row"><span>10.1 CI/CD, prod, import, szkol.</span><div class="wbs-track"><div class="wbs-bar mid" style="width:32.4%;"></div></div><span class="num">8 400 · 6 od</span></div>
+        <div class="wbs-row"><span>8.1 Czat/e-mail + eksport RODO</span><div class="wbs-track"><div class="wbs-bar mid" style="width:31.7%;"></div></div><span class="num">8 200 · 6 od</span></div>
+      </div>
+
+      <div class="cell" style="padding:18px 0 0 24px; display:flex; flex-direction:column; gap:16px;">
+        <div style="background:var(--ink); color:#fff; padding:22px 24px;">
+          <span class="tag tag-red">Największa pozycja</span>
+          <div style="font-size:21px; font-weight:800; line-height:1.15; margin-bottom:14px;">WBS 2.1 — Migracja bazy danych i przepisanie API</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; border-top:1px solid #3F3F46; padding-top:12px; gap:14px;">
+            <div>
+              <div class="mono" style="font-size:32px; font-weight:700; color:#FCA5A5;">17 OD</div>
+              <div style="font-size:11px; color:#D4D4D8;">16,2% czasu</div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:28px; font-weight:700;">25 900 zł</div>
+              <div style="font-size:11px; color:#D4D4D8;">17,1% kosztu pracy</div>
+            </div>
+          </div>
+          <p style="font-size:12.6px; line-height:1.45; color:#E4E4E7; margin-top:14px;">
+            Obecnie katalog dzieł, portfolio, zamówienia i opinie działają lokalnie w <code>localStorage</code> przeglądarki, a SQLite obsługuje tylko konta, czat i powiadomienia.
+          </p>
+        </div>
+
+        <div style="border-top:2px solid var(--ink); padding-top:12px;">
+          <div class="cover-meta-label">Skład prac w WBS 2.1</div>
+          <div class="mono" style="font-size:13px; font-weight:700; margin-top:4px;">BE: 12 od · FE: 3 od · QA/DevOps: 2 od</div>
+          <p style="font-size:12.4px; color:var(--muted); line-height:1.42; margin-top:8px;">
+            Szacunki indywidualne 4 osób (<code>O1–O4</code>, 1 od = 8 h): od 98 do 112 od; po uzgodnieniu <strong>105 od</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="botbar">
+    <span></span>
+    <span>DOKUMENT OFERTOWY · ARTVINT × ASP</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 05: SPÓR W ZESPOLE (WBS 7.1) ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <div><span class="red-dot"></span>ARTVINT × ASP</div>
+    <div>SPÓR W ZESPOLE I DECYZJA</div>
+    <div class="mono">WARIANT D · D8</div>
+    <div class="mono">05 / 09</div>
+  </div>
+
+  <div class="canvas">
+    <div class="head-row">
+      <div class="sec-num">05</div>
+      <div>
+        <div class="head-kicker">Decyzja, co do której zespół się nie zgadzał · rozrzut 8 od</div>
+        <h2 class="title">Spór o WBS 7.1: integracja płatności online</h2>
+      </div>
+    </div>
+
+    <div class="grid-2-ruled" style="flex:1; border-bottom:none;">
+      <div class="cell" style="padding:18px 26px 10px 0; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <span class="tag tag-ink">Szacunki niezależne (od)</span>
+          <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">BLIK / karta / przelew, webhooki, zwroty + eksport księgowy</div>
+          <svg viewBox="0 0 470 285" width="100%" style="display:block;">
+            <line x1="48" y1="36" x2="452" y2="36" stroke="#E4E4E7"/>
+            <line x1="48" y1="86" x2="452" y2="86" stroke="#E4E4E7"/>
+            <line x1="48" y1="136" x2="452" y2="136" stroke="#E4E4E7"/>
+            <line x1="48" y1="186" x2="452" y2="186" stroke="#E4E4E7"/>
+            <line x1="48" y1="236" x2="452" y2="236" stroke="#09090B" stroke-width="2"/>
+
+            <!-- scale: 0 at y=236, 16 at y=36 => 12.5px per od -->
+            <text x="38" y="40" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#52525B">16</text>
+            <text x="38" y="90" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#52525B">12</text>
+            <text x="38" y="140" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#52525B">8</text>
+            <text x="38" y="190" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#52525B">4</text>
+            <text x="38" y="240" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#52525B">0</text>
+
+            <!-- reference line at 12 od => y=86 -->
+            <line x1="48" y1="86" x2="452" y2="86" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="452" y="20" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#DC2626">— — LINIA UZGODNIENIA: 12 OD</text>
+
+            <!-- O1 = 7 -->
+            <rect x="70" y="148.5" width="48" height="87.5" fill="#A1A1AA"/>
+            <text x="94" y="141" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#09090B">7</text>
+            <text x="94" y="258" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#09090B">O1</text>
+
+            <!-- O2 = 15 -->
+            <rect x="150" y="48.5" width="48" height="187.5" fill="#09090B"/>
+            <text x="174" y="41" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#09090B">15</text>
+            <text x="174" y="258" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#09090B">O2</text>
+
+            <!-- O3 = 12 -->
+            <rect x="230" y="86" width="48" height="150" fill="#3F3F46"/>
+            <text x="254" y="79" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#09090B">12</text>
+            <text x="254" y="258" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#09090B">O3</text>
+
+            <!-- O4 = 14 -->
+            <rect x="310" y="61" width="48" height="175" fill="#3F3F46"/>
+            <text x="334" y="54" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#09090B">14</text>
+            <text x="334" y="258" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#09090B">O4</text>
+
+            <!-- Final = 12 -->
+            <rect x="390" y="86" width="48" height="150" fill="#DC2626"/>
+            <text x="414" y="79" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#DC2626">12</text>
+            <text x="414" y="258" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#DC2626">FINAŁ</text>
+          </svg>
+        </div>
+
+        <div class="mono" style="font-size:11px; color:var(--muted); border-top:1px solid var(--rule-soft); padding-top:8px;">
+          KOLEJNE NAJWIĘKSZE ROZRZUTY: WBS 2.1 (6 OD), WBS 3.1 (4 OD), WBS 9.1 (4 OD)
+        </div>
+      </div>
+
+      <div class="cell" style="padding:18px 0 0 26px; display:flex; flex-direction:column; gap:18px;">
+        <div style="border-bottom:1.5px solid var(--ink); padding-bottom:14px;">
+          <span class="tag">Skąd różnica 8 od?</span>
+          <ul class="item-list" style="gap:10px; margin-top:4px;">
+            <li><strong>O1 (7 od) — <em>happy path</em>:</strong> założył proste podpięcie gotowego checkoutu bramki i zmianę statusu na „opłacone”.</li>
+            <li><strong>O2 (15 od) / O4 (14 od) — produkcja:</strong> doliczyli <strong>webhooki i idempotentność</strong>, błędy sieci, zwroty, środowisko <em>sandbox</em> oraz format eksportu dla księgowości fundacji.</li>
+          </ul>
+        </div>
+
+        <div style="background:var(--grid-bg); border-left:4px solid var(--signal); padding:16px 18px;">
+          <span class="tag tag-red">Jak rozstrzygnęliśmy spór?</span>
+          <ul class="item-list ink-li" style="gap:9px; margin-top:4px;">
+            <li><strong>Odrzuciliśmy 7 od</strong> jako zbyt ryzykowne przy realnych pieniądzach.</li>
+            <li><strong>Uprościliśmy zakres v1.0:</strong> bez własnej księgowości i automatycznego split payment.</li>
+            <li><strong>Przyjęliśmy 12 od (17 500 zł netto)</strong> + bufor z rezerwy na ryzyko 15%.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="botbar">
+    <span></span>
+    <span>DOKUMENT OFERTOWY · ARTVINT × ASP</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 06: HARMONOGRAM I ZESPÓŁ ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <div><span class="red-dot"></span>ARTVINT × ASP</div>
+    <div>HARMONOGRAM, ZESPÓŁ I PROCES</div>
+    <div class="mono">WARIANT D · M1–M4</div>
+    <div class="mono">06 / 09</div>
+  </div>
+
+  <div class="canvas" style="padding:20px 42px 16px 42px;">
+    <div class="head-row" style="margin-bottom:14px; padding-bottom:10px;">
+      <div class="sec-num" style="font-size:48px;">06</div>
+      <div>
+        <div class="head-kicker">7 sprintów dwutygodniowych · 4 formalne odbiory</div>
+        <h2 class="title" style="font-size:30px;">14 tygodni w modelu hybrydowym</h2>
+      </div>
+    </div>
+
+    <table class="gantt" style="margin-bottom:16px;">
+      <thead>
+        <tr>
+          <th class="left">ZADANIE WBS</th>
+          <th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th><th>T10</th><th>T11</th><th>T12</th><th>T13</th><th>T14</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="name">1.1 Analiza, OPZ, makiety, arch. (9 od)</td><td><div class="gb"></div></td><td><div class="gb"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="name">2.1 Migracja DB (PG) + API (17 od)</td><td></td><td></td><td><div class="gb red"></div></td><td><div class="gb red"></div></td><td><div class="gb red"></div></td><td><div class="gb red"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="name">2.2 Magazyn mediów S3 + backup (6 od)</td><td></td><td></td><td></td><td></td><td><div class="gb red"></div></td><td><div class="gb red"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="name">3.1 RBAC + SSO/domena + audit (10 od)</td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="gb"></div></td><td><div class="gb"></div></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="name">4.1 Katalog, filtry, kolekcje, SEO (7 od)</td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="gb gray"></div></td><td><div class="gb gray"></div></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="name">5.1 Moduł WIP + akceptacja + QR (8 od)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="gb gray"></div></td><td><div class="gb gray"></div></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="name">6.1 Kalendarz wystaw + rezerw. (7 od)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="gb gray"></div></td><td><div class="gb gray"></div></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="name">7.1 Płatności online + eksport (12 od)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="gb"></div></td><td><div class="gb"></div></td><td></td><td></td></tr>
+        <tr><td class="name">7.2 Etykiety kurierskie + statusy (7 od)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="gb"></div></td><td><div class="gb"></div></td><td></td><td></td></tr>
+        <tr><td class="name">8.1 Czat/e-mail + eksport RODO (6 od)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="gb gray"></div></td><td><div class="gb gray"></div></td><td></td><td></td></tr>
+        <tr><td class="name">9.1 WCAG 2.1 AA, OWASP, UAT (10 od)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="gb red"></div></td><td><div class="gb red"></div></td></tr>
+        <tr><td class="name">10.1 CI/CD, prod, import, szkol. (6 od)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="gb"></div></td><td><div class="gb"></div></td></tr>
+        <tr style="background:#F4F4F5;">
+          <td class="name"><strong>KAMIENIE MILOWE (PŁATNOŚCI)</strong></td>
+          <td></td>
+          <td><div class="ms-sq"></div><div class="mono" style="font-size:8.5px; font-weight:700; color:var(--signal);">M1 15%</div></td>
+          <td></td><td></td><td></td>
+          <td><div class="ms-sq"></div><div class="mono" style="font-size:8.5px; font-weight:700; color:var(--signal);">M2 25%</div></td>
+          <td></td><td></td><td></td><td></td><td></td>
+          <td><div class="ms-sq"></div><div class="mono" style="font-size:8.5px; font-weight:700; color:var(--signal);">M3 35%</div></td>
+          <td></td>
+          <td><div class="ms-sq"></div><div class="mono" style="font-size:8.5px; font-weight:700; color:var(--signal);">M4 25%</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2" style="gap:22px;">
+      <table class="swiss" style="font-size:11.6px;">
+        <thead><tr><th>Rola</th><th class="num">Stawka</th><th class="num">od</th><th class="num">Koszt netto</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:5.5px 10px;">PM / Analityk biznesowy</td><td class="num" style="padding:5.5px 10px;">1 400 zł</td><td class="num" style="padding:5.5px 10px;">12</td><td class="num" style="padding:5.5px 10px;">16 800 zł</td></tr>
+          <tr><td style="padding:5.5px 10px;">Tech Lead / Backend</td><td class="num" style="padding:5.5px 10px;">1 600 zł</td><td class="num" style="padding:5.5px 10px;">38</td><td class="num" style="padding:5.5px 10px;">60 800 zł</td></tr>
+          <tr><td style="padding:5.5px 10px;">Full-stack (FE / WCAG)</td><td class="num" style="padding:5.5px 10px;">1 300 zł</td><td class="num" style="padding:5.5px 10px;">35</td><td class="num" style="padding:5.5px 10px;">45 500 zł</td></tr>
+          <tr><td style="padding:5.5px 10px;">DevOps / QA &amp; Security</td><td class="num" style="padding:5.5px 10px;">1 400 zł</td><td class="num" style="padding:5.5px 10px;">20</td><td class="num" style="padding:5.5px 10px;">28 000 zł</td></tr>
+          <tr class="row-total"><td style="padding:6px 10px;">RAZEM</td><td class="num" style="padding:6px 10px;">1 439 zł*</td><td class="num" style="padding:6px 10px;">105</td><td class="num" style="padding:6px 10px;">151 100 zł</td></tr>
+        </tbody>
+      </table>
+
+      <div style="border-left:4px solid var(--ink); padding:4px 0 4px 18px;">
+        <span class="tag tag-ink">Dlaczego model hybrydowy?</span>
+        <ul class="item-list" style="gap:8px; margin-top:4px;">
+          <li style="font-size:12.5px;"><strong>Na zewnątrz (przetarg):</strong> stały budżet, OPZ i 4 formalne odbiory (<code>M1</code> Koncepcja, <code>M2</code> DB/S3, <code>M3</code> Code Freeze, <code>M4</code> Go-Live).</li>
+          <li style="font-size:12.5px;"><strong>Wewnątrz (realizacja):</strong> 2-tygodniowe sprinty i demo na stagingu — wczesne wykrywanie problemów z SSO, WIP lub UX.</li>
+          <li style="font-size:12.5px;">Unika sztywności Waterfalla i niepewności budżetowej czystego Scruma (T&amp;M).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="botbar">
+    <span>*ŚREDNIA WAŻONA 1 439,05 ZŁ/OD</span>
+    <span>DOKUMENT OFERTOWY · ARTVINT × ASP</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 07: SLA ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <div><span class="red-dot"></span>ARTVINT × ASP</div>
+    <div>GWARANCJA I POZIOMY USŁUG (SLA)</div>
+    <div class="mono">2 400 ZŁ / MIES.</div>
+    <div class="mono">07 / 09</div>
+  </div>
+
+  <div class="canvas">
+    <div class="head-row">
+      <div class="sec-num">07</div>
+      <div>
+        <div class="head-kicker">Okres 12 miesięcy od odbioru końcowego (M4)</div>
+        <h2 class="title">Gwarancja i utrzymanie powdrożeniowe</h2>
+      </div>
+    </div>
+
+    <div class="grid-3-ruled" style="margin-bottom:22px;">
+      <div class="cell cell-ink">
+        <div class="cover-meta-label" style="color:#A1A1AA;">Dostępność docelowa</div>
+        <div class="mono" style="font-size:38px; font-weight:700; margin-top:4px;">99,5%</div>
+        <div style="font-size:11.5px; color:#D4D4D8; margin-top:4px;">w skali miesiąca</div>
+      </div>
+      <div class="cell">
+        <div class="cover-meta-label">Backup RPO</div>
+        <div class="mono" style="font-size:36px; font-weight:700; margin-top:4px;">≤ 24 H</div>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">PostgreSQL + S3 · retencja 30 dni</div>
+      </div>
+      <div class="cell">
+        <div class="cover-meta-label">Odtworzenie RTO</div>
+        <div class="mono" style="font-size:36px; font-weight:700; margin-top:4px; color:var(--signal);">≤ 4 H</div>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">maks. czas przywrócenia usługi</div>
+      </div>
+    </div>
+
+    <table class="swiss" style="margin-bottom:20px; font-size:13px;">
+      <thead>
+        <tr>
+          <th style="width:160px;">Priorytet</th>
+          <th>Opis incydentu</th>
+          <th class="num" style="width:150px;">Czas reakcji</th>
+          <th class="num" style="width:170px;">Naprawa / obejście</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-red">
+          <td><span class="tag tag-red" style="margin:0;">P1 · Krytyczny</span></td>
+          <td>Całkowita niedostępność platformy, brak możliwości zakupu lub naruszenie bezpieczeństwa / wyciek danych.</td>
+          <td class="num">do 2 godz.</td>
+          <td class="num">do 6 godz.</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-ink" style="margin:0;">P2 · Wysoki</span></td>
+          <td>Awaria kluczowego modułu (SSO, płatności, dodawanie prac, etykiety) bez dostępnego obejścia.</td>
+          <td class="num">do 4 godz. rob.</td>
+          <td class="num">do 16 godz. rob.</td>
+        </tr>
+        <tr>
+          <td><span class="tag" style="margin:0;">P3 · Średni</span></td>
+          <td>Usterka funkcji drugorzędnej lub UX, istnieje obejście (np. filtrowanie, literówka w certyfikacie).</td>
+          <td class="num">do 1 dnia rob.</td>
+          <td class="num">do 5 dni rob.</td>
+        </tr>
+        <tr>
+          <td><span class="tag" style="margin:0; border-color:#A1A1AA; color:#52525B;">P4 · Niski</span></td>
+          <td>Pytania eksploatacyjne, drobne poprawki wizualne, prośby o konfigurację.</td>
+          <td class="num">do 2 dni rob.</td>
+          <td class="num">do 10 dni rob.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div style="border-top:2px solid var(--ink); padding-top:10px;">
+        <div class="cover-meta-label" style="margin-bottom:6px;">W zakresie utrzymania</div>
+        <p style="font-size:12.6px; line-height:1.46; color:var(--ink-2);">Bezpłatne usuwanie wad względem OPZ, wsparcie w dni robocze <strong>08:00–17:00</strong> (+ dyżur P1), aktualizacje bezpieczeństwa oraz do <strong>4 godz./mies.</strong> drobnych zmian.</p>
+      </div>
+      <div style="border-top:2px solid var(--rule-soft); padding-top:10px;">
+        <div class="cover-meta-label" style="margin-bottom:6px;">Wyłączenia SLA</div>
+        <p style="font-size:12.6px; line-height:1.46; color:var(--muted);">Planowane okna serwisowe (do 2 h/mies., noc, zapowiedź 48 h), awarie operatorów zewnętrznych (płatności, kurierzy, SSO) oraz samodzielne zmiany w kodzie.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="botbar">
+    <span></span>
+    <span>DOKUMENT OFERTOWY · ARTVINT × ASP</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 08: REJESTR RYZYK ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <div><span class="red-dot"></span>ARTVINT × ASP</div>
+    <div>REJESTR 5 GŁÓWNYCH RYZYK</div>
+    <div class="mono">SKALA P(1–5) × W(1–5)</div>
+    <div class="mono">08 / 09</div>
+  </div>
+
+  <div class="canvas">
+    <div class="head-row">
+      <div class="sec-num">08</div>
+      <div>
+        <div class="head-kicker">Analiza ekspozycji i plany awaryjne</div>
+        <h2 class="title">Rejestr ryzyk i mapa P × W</h2>
+      </div>
+    </div>
+
+    <div class="grid-2-ruled" style="flex:1; grid-template-columns:1.58fr 0.72fr; border-bottom:none; align-items:start;">
+      <div class="cell" style="padding:12px 24px 0 0; border-right:1px solid var(--rule-soft);">
+        <table class="swiss" style="font-size:12.2px;">
+          <thead>
+            <tr>
+              <th style="width:42px;">ID</th>
+              <th style="width:205px;">Ryzyko</th>
+              <th class="ctr" style="width:58px;">P×W</th>
+              <th style="width:92px;">Owner</th>
+              <th>Zapobieganie i plan B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>R1</strong></td>
+              <td>Opóźnienie integracji z <strong>SSO uczelni</strong> / brak wsparcia IT</td>
+              <td class="ctr"><span class="score-box hi">16</span><div class="mono" style="font-size:9.5px; color:var(--muted);">4×4</div></td>
+              <td>Tech Lead</td>
+              <td>Uzgodnienia od T1–T2. <strong>Plan B:</strong> start v1.0 na weryfikacji e-mail w domenie uczelni, SSO później.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>R2</strong></td>
+              <td>Niejasne wymogi <strong>prawno-księgowe</strong> sprzedaży prac</td>
+              <td class="ctr"><span class="score-box hi">15</span><div class="mono" style="font-size:9.5px; color:var(--muted);">3×5</div></td>
+              <td>PM / ASP</td>
+              <td>Model fundacji/operatora w OPZ (M1). <strong>Plan B:</strong> start jako katalog + rezerwacje na wystawę.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>R3</strong></td>
+              <td>Niedoszacowanie <strong>migracji DB</strong> lub kosztów zdjęć HD</td>
+              <td class="ctr"><span class="score-box">12</span><div class="mono" style="font-size:9.5px; color:var(--muted);">3×4</div></td>
+              <td>Tech Lead / DevOps</td>
+              <td>Pakiet <code>WBS 2.1</code> (17 od), kompresja i miniatury S3, limity uploadu + bufor rezerwy 15%.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>R4</strong></td>
+              <td>Uwagi z audytu <strong>WCAG 2.1 AA</strong> lub OWASP</td>
+              <td class="ctr"><span class="score-box">12</span><div class="mono" style="font-size:9.5px; color:var(--muted);">3×4</div></td>
+              <td>FE / QA</td>
+              <td>Checklista WCAG w każdym sprincie + dedykowany pakiet <code>WBS 9.1</code> (10 od) przed M4.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>R5</strong></td>
+              <td><strong>Scope creep</strong> — nowe oczekiwania wydziałów</td>
+              <td class="ctr"><span class="score-box">12</span><div class="mono" style="font-size:9.5px; color:var(--muted);">4×3</div></td>
+              <td>PM</td>
+              <td>Lista „Poza zakresem” + formalny Change Request. Nowe funkcje trafiają do backlogu v1.1/v2.0.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cell" style="padding:14px 0 0 22px;">
+        <span class="tag tag-ink">Mapa P × W</span>
+        <svg viewBox="0 0 250 248" width="100%" style="display:block; margin-top:4px;">
+          <!-- 5x5 strict monochrome + red matrix -->
+          <rect x="34" y="10" width="40" height="40" fill="#E4E4E7"/>
+          <rect x="74" y="10" width="40" height="40" fill="#D4D4D8"/>
+          <rect x="114" y="10" width="40" height="40" fill="#FCA5A5"/>
+          <rect x="154" y="10" width="40" height="40" fill="#EF4444"/>
+          <rect x="194" y="10" width="40" height="40" fill="#DC2626"/>
+
+          <rect x="34" y="50" width="40" height="40" fill="#F4F4F5"/>
+          <rect x="74" y="50" width="40" height="40" fill="#E4E4E7"/>
+          <rect x="114" y="50" width="40" height="40" fill="#D4D4D8"/>
+          <rect x="154" y="50" width="40" height="40" fill="#FCA5A5"/>
+          <rect x="194" y="50" width="40" height="40" fill="#EF4444"/>
+
+          <rect x="34" y="90" width="40" height="40" fill="#FAFAFA"/>
+          <rect x="74" y="90" width="40" height="40" fill="#F4F4F5"/>
+          <rect x="114" y="90" width="40" height="40" fill="#E4E4E7"/>
+          <rect x="154" y="90" width="40" height="40" fill="#D4D4D8"/>
+          <rect x="194" y="90" width="40" height="40" fill="#FCA5A5"/>
+
+          <rect x="34" y="130" width="40" height="40" fill="#FAFAFA"/>
+          <rect x="74" y="130" width="40" height="40" fill="#FAFAFA"/>
+          <rect x="114" y="130" width="40" height="40" fill="#F4F4F5"/>
+          <rect x="154" y="130" width="40" height="40" fill="#E4E4E7"/>
+          <rect x="194" y="130" width="40" height="40" fill="#D4D4D8"/>
+
+          <rect x="34" y="170" width="40" height="40" fill="#FAFAFA"/>
+          <rect x="74" y="170" width="40" height="40" fill="#FAFAFA"/>
+          <rect x="114" y="170" width="40" height="40" fill="#FAFAFA"/>
+          <rect x="154" y="170" width="40" height="40" fill="#F4F4F5"/>
+          <rect x="194" y="170" width="40" height="40" fill="#E4E4E7"/>
+
+          <rect x="34" y="10" width="200" height="200" fill="none" stroke="#09090B" stroke-width="1.5"/>
+          <line x1="74" y1="10" x2="74" y2="210" stroke="#fff" stroke-width="1"/>
+          <line x1="114" y1="10" x2="114" y2="210" stroke="#fff" stroke-width="1"/>
+          <line x1="154" y1="10" x2="154" y2="210" stroke="#fff" stroke-width="1"/>
+          <line x1="194" y1="10" x2="194" y2="210" stroke="#fff" stroke-width="1"/>
+          <line x1="34" y1="50" x2="234" y2="50" stroke="#fff" stroke-width="1"/>
+          <line x1="34" y1="90" x2="234" y2="90" stroke="#fff" stroke-width="1"/>
+          <line x1="34" y1="130" x2="234" y2="130" stroke="#fff" stroke-width="1"/>
+          <line x1="34" y1="170" x2="234" y2="170" stroke="#fff" stroke-width="1"/>
+
+          <!-- Labels -->
+          <text x="134" y="242" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#09090B">PRAWDOPODOBIEŃSTWO (P) →</text>
+          <text x="12" y="110" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#09090B" transform="rotate(-90 12 110)">WPŁYW (W) →</text>
+
+          <text x="54" y="224" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">1</text>
+          <text x="94" y="224" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">2</text>
+          <text x="134" y="224" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">3</text>
+          <text x="174" y="224" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">4</text>
+          <text x="214" y="224" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">5</text>
+
+          <text x="26" y="34" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">5</text>
+          <text x="26" y="74" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">4</text>
+          <text x="26" y="114" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">3</text>
+          <text x="26" y="154" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">2</text>
+          <text x="26" y="194" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" fill="#52525B">1</text>
+
+          <!-- Square brutalist markers -->
+          <rect x="122" y="18" width="24" height="24" fill="#09090B"/>
+          <text x="134" y="34" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#fff">R2</text>
+
+          <rect x="162" y="58" width="24" height="24" fill="#09090B"/>
+          <text x="174" y="74" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#fff">R1</text>
+
+          <rect x="115" y="60" width="18" height="20" fill="#09090B"/>
+          <text x="124" y="74" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#fff">R3</text>
+          <rect x="135" y="60" width="18" height="20" fill="#52525B"/>
+          <text x="144" y="74" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#fff">R4</text>
+
+          <rect x="162" y="98" width="24" height="24" fill="#52525B"/>
+          <text x="174" y="114" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#fff">R5</text>
+        </svg>
+        <p style="font-size:11.2px; color:var(--muted); margin-top:8px; line-height:1.38;">Obie najwyższe pozycje (R1, R2) mają wariant awaryjnego startu bez blokowania wdrożenia.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="botbar">
+    <span></span>
+    <span>DOKUMENT OFERTOWY · ARTVINT × ASP</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 09: WNIOSEK WEWNĘTRZNY (DLA ZAJĘĆ) ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <div><span class="red-dot"></span>ARTVINT × ASP</div>
+    <div>CZĘŚĆ WEWNĘTRZNA · REFLEKSJA DLA ZAJĘĆ</div>
+    <div class="mono">POZA OFERTĄ</div>
+    <div class="mono">09 / 09</div>
+  </div>
+
+  <div class="canvas">
+    <div class="head-row">
+      <div class="sec-num">09</div>
+      <div>
+        <h2 class="title">Co zmienimy w ArtVint po tym ćwiczeniu?</h2>
+      </div>
+    </div>
+
+    <div style="background:var(--ink); color:var(--white); padding:28px 34px; margin-bottom:22px; border-left:8px solid var(--signal);">
+      <span class="tag tag-red">Główny wniosek techniczny</span>
+      <div style="font-size:27px; font-weight:800; line-height:1.18; letter-spacing:-0.02em; margin-bottom:12px;">
+        Priorytet nr 1: przenieść katalog, portfolio, zamówienia i opinie z <code>localStorage</code> do bazy danych na backendzie.
+      </div>
+      <p style="font-size:14.2px; line-height:1.48; color:#D4D4D8; max-width:980px;">
+        To właśnie ten brak okazał się <strong>największą pojedynczą pozycją kosztową (17 od / 25 900 zł)</strong> i głównym ryzykiem przed jakimkolwiek prawdziwym pilotażem. Dopóki te dane siedzą w przeglądarce, platforma nie jest wielostanowiskowa.
+      </p>
+    </div>
+
+    <div class="grid-3-ruled" style="margin-bottom:22px;">
+      <div class="cell">
+        <span class="tag tag-ink">01 · Architektura</span>
+        <div style="font-size:15px; font-weight:800; margin-bottom:6px;">Backend API dla MVP</div>
+        <p style="font-size:12.8px; line-height:1.42; color:var(--ink-2);">Wydzielenie API dla dzieł, pracowni i zamówień oraz zastąpienie <code>localStorage</code> relacyjną bazą po stronie serwera (z zachowaniem trybu demo).</p>
+      </div>
+      <div class="cell">
+        <span class="tag tag-red">02 · Produkt</span>
+        <div style="font-size:15px; font-weight:800; margin-bottom:6px;">Galeria WIP + kurator</div>
+        <p style="font-size:12.8px; line-height:1.42; color:var(--ink-2);">Największa przewaga ArtVint nad zwykłym sklepem czy Vinted — warto zbudować ją jako kluczowy wyróżnik jeszcze przed płatnościami.</p>
+      </div>
+      <div class="cell cell-soft">
+        <span class="tag">03 · Dziennik decyzji</span>
+        <div style="font-size:15px; font-weight:800; margin-bottom:6px;">Transparentność i AI</div>
+        <p style="font-size:12.8px; line-height:1.42; color:var(--ink-2);">Wszystkie założenia, spór o <code>WBS 7.1</code> i zakres użycia AI zapisaliśmy w <code>Wariant_D_05</code>. Zespół odpowiada za każdą liczbę.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:auto; border-top:2px solid var(--ink); padding-top:14px; display:flex; justify-content:space-between; align-items:center;">
+      <div style="font-size:16px; font-weight:800;">Dziękujemy za uwagę — pytania?</div>
+      <div class="mono" style="font-size:12.5px; color:var(--signal); font-weight:700;">212 165 ZŁ NETTO · 105 OD · 14 TYG. · SLA 99,5%</div>
+    </div>
+  </div>
+
+  <div class="botbar">
+    <span></span>
+    <span>ARTVINT × ASP</span>
+  </div>
+</section>
+
+</body>
+</html>
