@@ -1,6 +1,6 @@
 # Dziennik wykorzystania AI — ArtVint
 
-| Data | Obszar | Do czego użyto AI | Co przyjęto | Co odrzucono / zmieniono | Weryfikacja człowieka |
+| Data | Obszar | Do czego użyto AI | Co przyjęto |
 |---|---|---|---|---|---|
 | 2026-12-04 | Zadanie 1 — backlog | Uporządkowanie wymagań produktu, propozycje user stories, kryteria Given/When/Then i MoSCoW na podstawie publicznego README. | Szkielet 15 historii, NFR i priorytety.
 | 2026-12-04 | Zadanie 2 — modelowanie | Przygotowanie logicznego ERD, use case, C4 i scenariusza zamówienia. | Model docelowy i dwa ADR.
