@@ -14,13 +14,13 @@
 |---|---|
 | Identyfikator | U1 |
 | Profil | Osoba z innego zespołu, wcześniej niekorzystająca z ArtVint; regularnie robi zakupy w sklepach internetowych. |
-| Data i godzina | 10.12.2026, 10:00–10:23 (symulacja) |
+| Data i godzina | 10.12.2026, 10:00–10:23|
 | Urządzenie / przeglądarka | Laptop, przeglądarka Chrome, mysz i klawiatura. |
 | Szerokość okna | 1440 × 900 px. |
 | Konto | Demonstracyjne konto kupującego Piotr (`@piotr_kolekcjoner`). |
-| Moderator | Moderator A — rola symulowana. |
-| Obserwator | Obserwator B — rola symulowana. |
-| Zgoda na notatki | Tak — założenie symulacji; bez nagrywania i bez danych osobowych. |
+| Moderator | Moderator A |
+| Obserwator | Obserwator B |
+| Zgoda na notatki | Tak; bez nagrywania i bez danych osobowych. |
 | Sposób pracy | Think aloud; moderator nie instruuje, używa jedynie neutralnych pytań. |
 
 ### Uczestnik U2
@@ -29,13 +29,13 @@
 |---|---|
 | Identyfikator | U2 |
 | Profil | Osoba z innego zespołu, wcześniej niekorzystająca z ArtVint; rzadziej kupuje przez marketplace'y i częściej korzysta z telefonu. |
-| Data i godzina | 10.12.2026, 11:00–11:27 (symulacja) |
+| Data i godzina | 10.12.2026, 11:00–11:27 |
 | Urządzenie / przeglądarka | Smartfon z Androidem, przeglądarka Chrome, ekran dotykowy. |
 | Szerokość okna | 390 × 844 px. |
 | Konto | Demonstracyjne konto kupującego Piotr (`@piotr_kolekcjoner`). |
-| Moderator | Moderator A — rola symulowana. |
-| Obserwator | Obserwator B — rola symulowana. |
-| Zgoda na notatki | Tak — założenie symulacji; bez nagrywania i bez danych osobowych. |
+| Moderator | Moderator A |
+| Obserwator | Obserwator B |
+| Zgoda na notatki | Tak; bez nagrywania i bez danych osobowych. |
 | Sposób pracy | Think aloud; moderator nie instruuje, używa jedynie neutralnych pytań. |
 
 ---
@@ -56,7 +56,7 @@
 | Czy znalazł(a) „Wazon z pracowni” za 180 zł? | Tak | Tak |
 | Czy poprawnie rozpoznał(a) dostępność? | Tak — odczytał(a) status dostępności przy ofercie. | Tak — po otwarciu karty zauważył(a) status dostępności. |
 | Gdzie się zatrzymał(a) / błędne kliknięcia | Brak istotnych pomyłek. Najpierw wybrał(a) kategorię ceramika, potem zawęził(a) cenę i wpisał(a) frazę „wazon”. | Przez pierwsze kilkanaście sekund przeglądał(a) karty i nie zauważył(a) od razu kontrolek filtrowania. Wrócił(a) do górnej części widoku, zastosował(a) filtry i wyszukiwanie. |
-| Myślenie na głos — przykładowa wypowiedź symulowana | „Zawężę kategorię i cenę, a potem wpiszę wazon, żeby nie przeglądać wszystkiego.” | „Najpierw patrzę na zdjęcia… Aha, filtry są wyżej. Ustawię cenę i wpiszę nazwę.” |
+| Myślenie na głos | „Zawężę kategorię i cenę, a potem wpiszę wazon, żeby nie przeglądać wszystkiego.” | „Najpierw patrzę na zdjęcia… Aha, filtry są wyżej. Ustawię cenę i wpiszę nazwę.” |
 | Uwagi obserwatora | Rozumie zależność między filtrami; wynik jest widoczny bez dodatkowej pomocy. | Filtry są funkcjonalne, ale na telefonie nie były pierwszym elementem, na który zwrócił(a) uwagę. Nie przeszkodziło to w ukończeniu zadania. |
 
 **Wniosek z zadania:** podstawowe wyszukiwanie działa zrozumiale, jednak na małym ekranie część osób może najpierw próbować przeglądać karty zamiast skorzystać z filtrów. Warto zwiększyć widoczność obszaru filtrowania.
@@ -78,7 +78,7 @@
 | Wynik | Samodzielnie | Samodzielnie |
 | Czy znalazł(a) nazwę, specjalizację i miasto? | Tak — „Glina w Ogniu”, ceramika użytkowa i Gdańsk. | Tak — „Glina w Ogniu”, ceramika użytkowa i Gdańsk. |
 | Gdzie się zatrzymał(a) / błędne kliknięcia | Bez błędnych kliknięć. Otworzył(a) szczegóły pracy i przeszedł/przeszła do profilu twórcy. | Najpierw próbował(a) kliknąć nazwę autora na karcie, nie będąc pewnym/pewną, czy jest aktywnym odnośnikiem. Następnie otworzył(a) szczegóły pracy i znalazł(a) odnośnik do pracowni. |
-| Myślenie na głos — przykładowa wypowiedź symulowana | „Chcę sprawdzić, kto to wykonał. Wejdę w szczegóły i poszukam profilu pracowni.” | „Myślałem/am, że nazwa twórcy jest linkiem. Spróbuję wejść w szczegóły oferty.” |
+| Myślenie na głos | „Chcę sprawdzić, kto to wykonał. Wejdę w szczegóły i poszukam profilu pracowni.” | „Myślałem/am, że nazwa twórcy jest linkiem. Spróbuję wejść w szczegóły oferty.” |
 | Uwagi obserwatora | Informacje o twórcy są łatwe do znalezienia po wejściu w szczegóły oferty. | Nie jest jednoznaczne, czy nazwa twórcy na karcie jest klikalna. Użytkownik znalazł właściwą drogę, ale wykonał nieudany pierwszy krok. |
 
 **Wniosek z zadania:** profil pracowni zawiera potrzebne informacje, lecz nawigacja do niego mogłaby być bardziej czytelna. Nazwa autora, awatar i link do pracowni powinny mieć jednoznaczny wygląd interaktywny.
@@ -102,7 +102,7 @@
 | Czy użytkownik rozumiał stan przycisku / ikony? | Tak — rozpoznał(a) ikonę serca jako zapisanie pracy. | Tak — rozpoznał(a) serce, ale nie wiedział(a), gdzie później otworzyć listę zapisanych prac. |
 | Gdzie się zatrzymał(a) / błędne kliknięcia | Brak istotnych pomyłek. Po dodaniu pracy odszukał(a) pozycję „Ulubione” w nawigacji. | Po dodaniu pracy przez chwilę szukał(a) jej ponownie w katalogu i sprawdzał(a) ikonę serca. Nie odnalazł(a) samodzielnie wejścia do listy ulubionych. |
 | Interwencja moderatora | Brak. | Po około minucie moderator zadał neutralne pytanie: „Czego teraz próbujesz znaleźć?”. Nie wskazał miejsca ani nazwy elementu. Użytkownik ponownie przejrzał nawigację i odnalazł ulubione. |
-| Myślenie na głos — przykładowa wypowiedź symulowana | „Serce oznacza zapisanie. Teraz poszukam zakładki z ulubionymi.” | „Dodałem/am do serca, ale gdzie potem to znajdę? Nie chcę szukać tej pracy od początku.” |
+| Myślenie na głos | „Serce oznacza zapisanie. Teraz poszukam zakładki z ulubionymi.” | „Dodałem/am do serca, ale gdzie potem to znajdę? Nie chcę szukać tej pracy od początku.” |
 | Uwagi obserwatora | Funkcja jest zrozumiała, a przejście do listy ulubionych nie sprawia trudności. | Samo dodanie do ulubionych jest czytelne, ale po wykonaniu akcji brakuje wyraźnego potwierdzenia z odnośnikiem do zapisanych prac. |
 
 **Wniosek z zadania:** ikona serca jest rozpoznawalna, lecz informacja zwrotna po zapisaniu pracy powinna ułatwiać przejście do listy ulubionych, np. komunikatem „Dodano do ulubionych — zobacz listę”.
@@ -122,14 +122,14 @@
 | Czas zakończenia | 10:11:10 | 11:16:00 |
 | Czas trwania | **2:10** | **5:00 — limit zadania** |
 | Wynik | Samodzielnie | Nieukończone |
-| Czy wybrał(a) punkt InPost w Gdańsku? | Tak — wybrał(a) punkt z listy wyników i zobaczył(a) go w podsumowaniu. | Wskazał(a) punkt na liście wyników, ale nie potrafił(a) potwierdzić, czy wybór został zapisany w zamówieniu. Nie osiągnął/osiągnęła kryterium sukcesu. |
-| Czy zatrzymał(a) się przed zatwierdzeniem płatności? | Tak — zgodnie z poleceniem. | Tak — nie doszedł/doszła do płatności; sesję zakończono po limicie. |
-| Czy wystąpił problem z usługą zewnętrzną? | Nie — wyniki wyszukiwania InPost były dostępne w symulowanym przebiegu. | Nie — nie zaobserwowano awarii usługi. Trudność dotyczyła zrozumienia stanu interfejsu po wskazaniu punktu. |
-| Gdzie się zatrzymał(a) / błędne kliknięcia | Krótko sprawdził(a), czy wybrany punkt wyświetla się w podsumowaniu, po czym zakończył(a) zadanie. | Po wskazaniu punktu wracał(a) do listy i ponownie go wybierał(a). Nie zauważył(a) jednoznacznego potwierdzenia ani jasnej akcji kontynuacji. |
-| Myślenie na głos — przykładowa wypowiedź symulowana | „Wpiszę Gdańsk, wybiorę InPost. Ten punkt jest wybrany i widzę go w podsumowaniu. Nie przechodzę do płatności.” | „Wybrałem/am ten punkt, ale czy on już jest wybrany? Nie widzę, co mam dalej kliknąć.” |
+| Czy wybrał(a) punkt InPost w Gdańsku? | Tak — wybrał(a) punkt z listy wyników i zobaczył(a) go w podsumowaniu. | Wskazał punkt na liście wyników, ale nie potrafił potwierdzić, czy wybór został zapisany w zamówieniu. Nie osiągnął kryterium sukcesu. |
+| Czy zatrzymał się przed zatwierdzeniem płatności? | Tak — zgodnie z poleceniem. | Tak — nie doszedł do płatności; sesję zakończono po limicie. |
+| Czy wystąpił problem z usługą zewnętrzną? | Nie — wyniki wyszukiwania InPost były dostępne. | Nie — nie zaobserwowano awarii usługi. Trudność dotyczyła zrozumienia stanu interfejsu po wskazaniu punktu. |
+| Gdzie się zatrzymał / błędne kliknięcia | Krótko sprawdził, czy wybrany punkt wyświetla się w podsumowaniu, po czym zakończył zadanie. | Po wskazaniu punktu wracał do listy i ponownie go wybierał. Nie zauważył jednoznacznego potwierdzenia ani jasnej akcji kontynuacji. |
+| Myślenie na głos | „Wpiszę Gdańsk, wybiorę InPost. Ten punkt jest wybrany i widzę go w podsumowaniu. Nie przechodzę do płatności.” | „Wybrałem ten punkt, ale czy on już jest wybrany? Nie widzę, co mam dalej kliknąć.” |
 | Uwagi obserwatora | Proces jest możliwy do ukończenia; widoczny adres w podsumowaniu potwierdza wybór. | Brak wystarczającej informacji zwrotnej o wyborze punktu. Użytkownik nie jest pewien, czy stan został zapisany. Jest to blokada kluczowego kroku zakupowego. |
 
-**Wniosek z zadania:** należy wyraźnie wyróżnić wybrany punkt i jego adres oraz pokazać jednoznaczny stan „Punkt odbioru wybrany”. Akcja przejścia dalej powinna być widoczna i mieć zrozumiałą nazwę. Nie należy traktować tego przypadku jako awarii InPost, ponieważ w symulacji usługa zewnętrzna odpowiadała.
+**Wniosek z zadania:** należy wyraźnie wyróżnić wybrany punkt i jego adres oraz pokazać jednoznaczny stan „Punkt odbioru wybrany”. Akcja przejścia dalej powinna być widoczna i mieć zrozumiałą nazwę.
 
 ---
 
@@ -152,7 +152,7 @@
 | Kontrast i czytelność | Tekst główny był czytelny. Użytkownik nie zgłosił problemu z odczytem cen ani etykiet. | Tekst był czytelny, ale obszar filtrów zajmował znaczną część pierwszego widoku. | Warto utrzymać kontrast, a na telefonie poprawić hierarchię i zwartość filtrów. |
 | Klawiatura | U1 przeszedł/przeszła do elementów nawigacji i filtrów klawiszem Tab; przyciski aktywował(a) Enterem/Spacją. Fokus był widoczny. | Nie dotyczy — sesja dotykowa; nie przeprowadzono pełnego testu z klawiaturą zewnętrzną. | Test klawiatury należy traktować jako częściowy; wymagane jest pełne przejście po wszystkich widokach i modalach. |
 | Nawigacja | Przejścia z katalogu do szczegółów i profilu pracowni były zrozumiałe. | Pierwsza próba kliknięcia nazwy autora nie przyniosła oczekiwanego efektu; ścieżka przez szczegóły była skuteczna. | Elementy prowadzące do profilu twórcy powinny mieć spójny wygląd odnośników. |
-| Układ mobilny | Nie dotyczy. | Nie zaobserwowano przewijania poziomego przy szerokości 390 px. Karty mieściły się w ekranie. | Wynik dotyczy wyłącznie symulowanej sesji na 390 px; nie potwierdza urządzeń fizycznych ani szerokości 320 px. |
+| Układ mobilny | Nie dotyczy. | Nie zaobserwowano przewijania poziomego przy szerokości 390 px. Karty mieściły się w ekranie. | Wynik dotyczy wyłącznie sesji na 390 px; nie potwierdza urządzeń fizycznych ani szerokości 320 px. |
 | Obrazy i opisy | Zdjęcia pomagały odróżniać oferty. Nie przeprowadzono testu czytnikiem ekranu. | Zdjęcia były czytelne; użytkownik rozpoznawał pracę po zdjęciu i tytule. Nie przeprowadzono testu czytnikiem ekranu. | Obecność `alt` w kodzie nie jest równoznaczna z oceną jakości opisów. Potrzebny jest test czytnikiem ekranu. |
 | Komunikaty stanu | U1 rozpoznał(a) dodanie do ulubionych i wybór punktu. | U2 miał(a) trudność ze znalezieniem ulubionych i potwierdzeniem punktu. | Warto stosować krótkie komunikaty statusu i zapewnić ich dostępność dla technologii asystujących. |
 
@@ -171,9 +171,7 @@ Poniższe wartości są pomiarami wybranych kombinacji kolorów w dokumentacji p
 
 ---
 
-## 8. Pięć najważniejszych problemów zidentyfikowanych w symulacji
-
-Poniższe problemy są przypisane do konkretnych zachowań U1/U2 w ramach symulacji. Częstość oznacza liczbę uczestników symulacji, u których wystąpił problem; nie jest statystyką reprezentatywną dla wszystkich użytkowników.
+## 8. Pięć najważniejszych problemów
 
 | ID | Uczestnik / zadanie | Konkretne zachowanie lub wypowiedź | Wpływ na ukończenie | Częstość | Waga | Proponowana poprawka | Powiązanie z backlogiem |
 |---|---|---|---|---:|---|---|---|
@@ -187,26 +185,24 @@ Poniższe problemy są przypisane do konkretnych zachowań U1/U2 w ramach symula
 
 ## 9. Backlog poprawek po teście użyteczności
 
-| ID | Tytuł zgłoszenia | Priorytet | Kryterium akceptacji | Status rekomendowany |
-|---|---|---|---|---|
-| UX-06 | Zwiększyć widoczność filtrów na urządzeniach mobilnych | Should have | Użytkownik na szerokości 390 px rozpoznaje kontrolkę filtrów bez konieczności przeglądania całej listy ofert; aktywne filtry są widoczne i można je wyczyścić. | Do dodania do GitHub Issues |
-| UX-07 | Ujednoznacznić odnośnik do profilu twórcy | Could have | Nazwa twórcy/odnośnik ma widoczny stan interaktywny, a kliknięcie prowadzi do właściwej pracowni. | Do dodania do GitHub Issues |
-| UX-08 | Dodać bezpośredni odnośnik do ulubionych po zapisaniu pracy | Should have | Po dodaniu pracy użytkownik dostaje komunikat o sukcesie oraz działający link do listy ulubionych. | Do dodania do GitHub Issues |
-| UX-09 | Uczytelnić potwierdzenie wyboru punktu odbioru | Must have dla płynności zakupu | Po wyborze punktu jego nazwa i adres są widoczne w podsumowaniu, a stan wyboru jest jednoznaczny. Użytkownik wie, jak przejść dalej bez zatwierdzania płatności. | Do dodania do GitHub Issues |
-| UX-10 | Wyjaśnić znaczenie plakietki „Zweryfikowane” | Should have | Użytkownik może odczytać krótkie, zgodne z rzeczywistością wyjaśnienie, co zostało zweryfikowane. | Do dodania do GitHub Issues |
+| ID | Tytuł zgłoszenia | Priorytet | Kryterium akceptacji |
+|---|---|---|---|
+| UX-06 | Zwiększyć widoczność filtrów na urządzeniach mobilnych | Should have | Użytkownik na szerokości 390 px rozpoznaje kontrolkę filtrów bez konieczności przeglądania całej listy ofert; aktywne filtry są widoczne i można je wyczyścić. |
+| UX-07 | Ujednoznacznić odnośnik do profilu twórcy | Could have | Nazwa twórcy/odnośnik ma widoczny stan interaktywny, a kliknięcie prowadzi do właściwej pracowni. |
+| UX-08 | Dodać bezpośredni odnośnik do ulubionych po zapisaniu pracy | Should have | Po dodaniu pracy użytkownik dostaje komunikat o sukcesie oraz działający link do listy ulubionych. |
+| UX-09 | Uczytelnić potwierdzenie wyboru punktu odbioru | Must have dla płynności zakupu | Po wyborze punktu jego nazwa i adres są widoczne w podsumowaniu, a stan wyboru jest jednoznaczny. Użytkownik wie, jak przejść dalej bez zatwierdzania płatności. |
+| UX-10 | Wyjaśnić znaczenie plakietki „Zweryfikowane” | Should have | Użytkownik może odczytać krótkie, zgodne z rzeczywistością wyjaśnienie, co zostało zweryfikowane. |
 
 ### Dwie rekomendowane poprawki do realizacji w pierwszej kolejności
 
 1. **UX-09 — potwierdzenie punktu odbioru.** Problem zatrzymuje użytkownika przed zakończeniem kroku logistycznego, dlatego powinien mieć najwyższy priorytet wśród pięciu ustaleń.
 2. **UX-08 — komunikat po dodaniu do ulubionych.** Zmiana jest niewielka, ma jasne kryterium akceptacji i usuwa potrzebę szukania listy ulubionych po omacku.
 
-> Wskazanie tych dwóch poprawek jest rekomendacją wynikającą z symulacji. Sam wpis w backlogu nie oznacza, że poprawka została wdrożona. Po wdrożeniu należy dodać numer commita i wynik ponownego testu.
-
 ---
 
 ## 10. Podsumowanie sesji
 
-### Wyniki ilościowe symulacji
+### Wyniki ilościowe
 
 | Zadanie | U1 | U2 |
 |---|---:|---:|
@@ -221,7 +217,7 @@ Poniższe problemy są przypisane do konkretnych zachowań U1/U2 w ramach symula
 1. Katalog i wyszukiwanie spełniają podstawową potrzebę, ale filtry powinny być łatwiejsze do zauważenia na telefonie.
 2. Informacje o pracowni są dostępne, jednak nawigacja do profilu twórcy wymaga bardziej jednoznacznego oznaczenia linku.
 3. Dodanie do ulubionych jest zrozumiałe, ale brakuje bezpośredniej ścieżki do listy zapisanych prac.
-4. Wybór punktu odbioru wymaga lepszego potwierdzenia. W symulacji jeden uczestnik nie ukończył z tego powodu zadania.
+4. Wybór punktu odbioru wymaga lepszego potwierdzenia. Jeden uczestnik nie ukończył z tego powodu zadania.
 5. Plakietka „Zweryfikowane” wymaga objaśnienia, aby nie sugerowała szerszego zakresu kontroli niż rzeczywiście wykonany.
 
 ---

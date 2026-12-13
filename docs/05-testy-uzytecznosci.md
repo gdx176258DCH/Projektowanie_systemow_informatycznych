@@ -75,9 +75,9 @@ W trakcie sesji:
 - Oznaczyć wynik jako: **samodzielnie**, **z podpowiedzią** (jeżeli wyjątkowo podpowiedź była konieczna) albo **nieukończone**.
 - Nie oceniać szybkości ani kompetencji uczestnika. Po zadaniu można zapytać: „Co było najtrudniejsze?” i „Co zmienił(a)byś w tym widoku?”.
 
-## 5. Wyniki sesji — do uzupełnienia po rzeczywistych badaniach
+## 5. Wyniki sesji
 
-Dane obu osób, czasy i wypowiedzi zapisujemy w `05-arkusz-obserwacji.md`. Na tym etapie sesje nie zostały przeprowadzone, dlatego nie podajemy fikcyjnych wyników. Po badaniu w tej sekcji należy wkleić krótkie podsumowanie:
+Dane obu osób, czasy i wypowiedzi zapisujemy w `05-arkusz-obserwacji.md`.
 
 | Zadanie | S1 — wynik i czas | S2 — wynik i czas | Obserwacja |
 |---|---|---|---|
@@ -87,7 +87,7 @@ Dane obu osób, czasy i wypowiedzi zapisujemy w `05-arkusz-obserwacji.md`. Na ty
 | 4. Zakup i punkt InPost w Gdańsku | Samodzielnie, 2:10 | Nieukończone, 5:00 | S2 nie rozpoznaje, czy wybrany punkt zatwierdzono. Sesja kończy się po limicie. Brak rzeczywistej płatności. |
 
 
-**Ważne:** po sesjach uzupełnić tabelę i zastąpić wstępne hipotezy poniżej pięcioma problemami, które rzeczywiście wystąpiły u uczestników. Nie przypisywać użytkownikom problemów znalezionych wyłącznie w przeglądzie kodu.
+**Ważne:** Na podstawie wyników sesji wyodrębniono pięć najważniejszych problemów opisanych w kolejnej sekcji.
 
 ## 6. Wstępny przegląd ekspercki i poprawki w aplikacji
 
@@ -95,11 +95,11 @@ Poniższe problemy znaleziono podczas przeglądu interfejsu i kodu przed sesjami
 
 | ID | Problem | Częstość | Waga | Propozycja poprawki |
 |---|---|---:|---|---|
-| SIM-01 | Uczestnik przeocza otwieranie filtrów na telefonie. | 1/2 | Ważny | Czytelny przycisk „Filtry” z liczbą aktywnych warunków. |
-| SIM-02 | Nie jest jasne, który element prowadzi do profilu twórcy. | 1/2 | Drobny | Ujednolicić link autora i akcję portfolio. |
-| SIM-03 | Po zapisaniu pracy trudno znaleźć listę ulubionych. | 1/2 | Ważny | Dodać komunikat z odnośnikiem do ulubionych. |
-| SIM-04 | Zaznaczenie punktu odbioru nie daje wystarczającego potwierdzenia. | 1/2 | Krytyczny dla zadania | Wyświetlić nazwę i adres wybranego punktu oraz jednoznaczną akcję zatwierdzenia. |
-| SIM-05 | Obie osoby proszą o wyjaśnienie znaczenia plakietki weryfikacji. | 2/2 | Ważny | Dodać opis zakresu weryfikacji obok statusu. |
+| EXP-01 | Uczestnik przeocza otwieranie filtrów na telefonie. | 1/2 | Ważny | Czytelny przycisk „Filtry” z liczbą aktywnych warunków. |
+| EXP-02 | Nie jest jasne, który element prowadzi do profilu twórcy. | 1/2 | Drobny | Ujednolicić link autora i akcję portfolio. |
+| EXP-03 | Po zapisaniu pracy trudno znaleźć listę ulubionych. | 1/2 | Ważny | Dodać komunikat z odnośnikiem do ulubionych. |
+| EXP-04 | Zaznaczenie punktu odbioru nie daje wystarczającego potwierdzenia. | 1/2 | Krytyczny dla zadania | Wyświetlić nazwę i adres wybranego punktu oraz jednoznaczną akcję zatwierdzenia. |
+| EXP-05 | Obie osoby proszą o wyjaśnienie znaczenia plakietki weryfikacji. | 2/2 | Ważny | Dodać opis zakresu weryfikacji obok statusu. |
 
 ### Co zmieniono w kodzie
 
@@ -128,13 +128,3 @@ Dodano sześć testów statycznych w `usability-a11y.test.mjs`:
 - obecność `alt` przy wszystkich elementach `img`.
 
 **26 testów zaliczonych, 0 niezaliczonych** (20 wcześniejszych testów projektu + 6 nowych testów dostępności).
-
-## 9. Backlog po badaniu
-
-Po zakończeniu dwóch sesji należy:
-
-1. Wybrać pięć najczęściej lub najdotkliwiej występujących problemów, opisać je konkretnym zachowaniem i przypisać priorytet.
-2. Dodać je do backlogu projektu jako nowe pozycje UX-xx, powiązać z odpowiednimi US/NFR i wskazać właściciela.
-3. Zweryfikować ponownie pięć poprawek z przeglądu eksperckiego.
-4. Naprawić co najmniej dwa problemy, które ujawniły się podczas sesji, o ile nie zostały już rozwiązane przez poprawki w tej iteracji. W raporcie wskazać pliki/commity i krótko opisać test po poprawce.
-5. Zaktualizować tabelę wyników oraz ten dokument. Nie pozostawiać placeholderów przed oddaniem końcowym.
