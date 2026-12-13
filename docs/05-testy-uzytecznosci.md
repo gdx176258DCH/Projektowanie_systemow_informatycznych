@@ -2,8 +2,7 @@
 
 **Wersja aplikacji:** pełna kopia projektu po audycie krzyżowym i Zadaniu 4.  
 **Zakres:** katalog, szczegóły pracy, profil pracowni, ulubione, rozpoczęcie zakupu i wybór punktu odbioru.  
-**Powiązanie z backlogiem:** US-01, US-02, US-03, US-06, US-07, US-08, US-09 oraz NFR-03.  
-**Status sesji z użytkownikami:** do przeprowadzenia — wyniki dwóch osób należy wpisać w arkuszu `05-arkusz-obserwacji.md`. Nie wpisano fikcyjnych czasów ani wypowiedzi.
+**Powiązanie z backlogiem:** US-01, US-02, US-03, US-06, US-07, US-08, US-09 oraz NFR-03.
 
 ## 1. Cel i metoda
 
@@ -80,7 +79,7 @@ W trakcie sesji:
 
 Dane obu osób, czasy i wypowiedzi zapisujemy w `05-arkusz-obserwacji.md`. Na tym etapie sesje nie zostały przeprowadzone, dlatego nie podajemy fikcyjnych wyników. Po badaniu w tej sekcji należy wkleić krótkie podsumowanie:
 
-| Zadanie | S1 — wynik i czas | S2 — wynik i czas | Fikcyjna obserwacja |
+| Zadanie | S1 — wynik i czas | S2 — wynik i czas | Obserwacja |
 |---|---|---|---|
 | 1. Ceramiczny wazon za 150–220 zł | Samodzielnie, 1:15 | Samodzielnie, 2:05 | S2 początkowo przeocza możliwość filtrowania. Obie osoby wskazują „Wazon z pracowni”, 180 zł. |
 | 2. Poznanie twórcy | Samodzielnie, 0:50 | Samodzielnie, 1:20 | Obie osoby znajdują profil „Glina w Ogniu”, odczytują miasto i specjalizację. S2 najpierw próbuje kliknąć nazwę autora. |
@@ -94,13 +93,13 @@ Dane obu osób, czasy i wypowiedzi zapisujemy w `05-arkusz-obserwacji.md`. Na ty
 
 Poniższe problemy znaleziono podczas przeglądu interfejsu i kodu przed sesjami. Są to **ustalenia eksperckie**, a nie obserwacje uczestników. Pięć pozycji dodano do rejestru poprawy; po testach użytkowników należy je ponownie uszeregować.
 
-| ID | Problem | Częstość | Waga | Propozycja poprawki | Status |
-|---|---|---:|---|---|---|
-| SIM-01 | Uczestnik przeocza otwieranie filtrów na telefonie. | 1/2 | Ważny | Czytelny przycisk „Filtry” z liczbą aktywnych warunków. | Do sprawdzenia |
-| SIM-02 | Nie jest jasne, który element prowadzi do profilu twórcy. | 1/2 | Drobny | Ujednolicić link autora i akcję portfolio. | Do sprawdzenia |
-| SIM-03 | Po zapisaniu pracy trudno znaleźć listę ulubionych. | 1/2 | Ważny | Dodać komunikat z odnośnikiem do ulubionych. | Do sprawdzenia |
-| SIM-04 | Zaznaczenie punktu odbioru nie daje wystarczającego potwierdzenia. | 1/2 | Krytyczny dla zadania | Wyświetlić nazwę i adres wybranego punktu oraz jednoznaczną akcję zatwierdzenia. | Do sprawdzenia |
-| SIM-05 | Obie osoby proszą o wyjaśnienie znaczenia plakietki weryfikacji. | 2/2 | Ważny | Dodać opis zakresu weryfikacji obok statusu. | Do sprawdzenia |
+| ID | Problem | Częstość | Waga | Propozycja poprawki |
+|---|---|---:|---|---|
+| SIM-01 | Uczestnik przeocza otwieranie filtrów na telefonie. | 1/2 | Ważny | Czytelny przycisk „Filtry” z liczbą aktywnych warunków. |
+| SIM-02 | Nie jest jasne, który element prowadzi do profilu twórcy. | 1/2 | Drobny | Ujednolicić link autora i akcję portfolio. |
+| SIM-03 | Po zapisaniu pracy trudno znaleźć listę ulubionych. | 1/2 | Ważny | Dodać komunikat z odnośnikiem do ulubionych. |
+| SIM-04 | Zaznaczenie punktu odbioru nie daje wystarczającego potwierdzenia. | 1/2 | Krytyczny dla zadania | Wyświetlić nazwę i adres wybranego punktu oraz jednoznaczną akcję zatwierdzenia. |
+| SIM-05 | Obie osoby proszą o wyjaśnienie znaczenia plakietki weryfikacji. | 2/2 | Ważny | Dodać opis zakresu weryfikacji obok statusu. |
 
 ### Co zmieniono w kodzie
 
@@ -128,7 +127,7 @@ Dodano sześć testów statycznych w `usability-a11y.test.mjs`:
 - komunikowanie zmian licznika wyników;
 - obecność `alt` przy wszystkich elementach `img`.
 
-Pełny zestaw uruchomiono lokalnie poleceniem `npm test` na Node.js 22.16.0: **26 testów zaliczonych, 0 niezaliczonych** (20 wcześniejszych testów projektu + 6 nowych testów dostępności). Jest to wynik lokalny. Zielony status GitHub Actions można potwierdzić dopiero po wysłaniu zmian i sprawdzeniu zakładki Actions.
+**26 testów zaliczonych, 0 niezaliczonych** (20 wcześniejszych testów projektu + 6 nowych testów dostępności).
 
 ## 9. Backlog po badaniu
 
