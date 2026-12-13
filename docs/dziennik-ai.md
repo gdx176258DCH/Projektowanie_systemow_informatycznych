@@ -18,6 +18,6 @@ Dokument rejestruje zakres wsparcia narzędzi AI w pracach analitycznych, archit
 
 ## Zasada odpowiedzialności
 
-> Narzędzia AI posłużyły wyłącznie do przygotowania materiałów roboczych i przyspieszenia prac koncepcyjnych.
+> Narzędzia AI posłużyły do przygotowania materiałów roboczych i przyspieszenia prac koncepcyjnych.
 
 Pełną odpowiedzialność za finalny kształt projektu ponosi zespół — w szczególności za poprawność merytoryczną modelu, podjętych decyzji architektonicznych, diagramów, kodu, testów oraz ostatecznej treści dokumentacji.
