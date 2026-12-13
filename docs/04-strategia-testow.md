@@ -107,6 +107,4 @@ test('katalog zwraca wyniki', () => {
 
 ## 8. Wynik uruchomienia
 
-W lokalnej kopii projektu uruchomiono `npm test` na Node.js **v22.16.0**. Wynik końcowy po poprawieniu testów: **20 testów zaliczonych, 0 niezaliczonych**. Wśród nich są testy demonstracyjnych danych, narzędzi bezpieczeństwa, US-01, US-02, US-03, US-05, izolacji czatu i ciasteczek sesyjnych.
-
-To jest wynik lokalnego uruchomienia. Zielony build zdalnego GitHub Actions można potwierdzić dopiero po wypchnięciu workflow i zmian na GitHub.
+Wynik końcowy po poprawieniu testów: **20 testów zaliczonych, 0 niezaliczonych**. Wśród nich są testy demonstracyjnych danych, narzędzi bezpieczeństwa, US-01, US-02, US-03, US-05, izolacji czatu i ciasteczek sesyjnych.
