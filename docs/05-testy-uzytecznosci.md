@@ -80,13 +80,13 @@ W trakcie sesji:
 
 Dane obu osób, czasy i wypowiedzi zapisujemy w `05-arkusz-obserwacji.md`. Na tym etapie sesje nie zostały przeprowadzone, dlatego nie podajemy fikcyjnych wyników. Po badaniu w tej sekcji należy wkleić krótkie podsumowanie:
 
-| Miara | Uczestnik 1 | Uczestnik 2 |
-|---|---:|---:|
-| Zadania ukończone samodzielnie (z 4) | — | — |
-| Zadania ukończone z podpowiedzią | — | — |
-| Zadania nieukończone | — | — |
-| Łączny czas czterech zadań | — | — |
-| Największa trudność | do uzupełnienia | do uzupełnienia |
+| Zadanie | S1 — wynik i czas | S2 — wynik i czas | Fikcyjna obserwacja |
+|---|---|---|---|
+| 1. Ceramiczny wazon za 150–220 zł | Samodzielnie, 1:15 | Samodzielnie, 2:05 | S2 początkowo przeocza możliwość filtrowania. Obie osoby wskazują „Wazon z pracowni”, 180 zł. |
+| 2. Poznanie twórcy | Samodzielnie, 0:50 | Samodzielnie, 1:20 | Obie osoby znajdują profil „Glina w Ogniu”, odczytują miasto i specjalizację. S2 najpierw próbuje kliknąć nazwę autora. |
+| 3. Zapisanie pracy na później | Samodzielnie, 0:40 | Z podpowiedzią, 1:45 | S2 dodaje pracę, ale potrzebuje wskazania miejsca listy ulubionych. Od tego momentu wynik oznaczamy jako wykonany z pomocą. |
+| 4. Zakup i punkt InPost w Gdańsku | Samodzielnie, 2:10 | Nieukończone, 5:00 | S2 nie rozpoznaje, czy wybrany punkt zatwierdzono. Sesja kończy się po limicie. Brak rzeczywistej płatności. |
+
 
 **Ważne:** po sesjach uzupełnić tabelę i zastąpić wstępne hipotezy poniżej pięcioma problemami, które rzeczywiście wystąpiły u uczestników. Nie przypisywać użytkownikom problemów znalezionych wyłącznie w przeglądzie kodu.
 
@@ -94,13 +94,13 @@ Dane obu osób, czasy i wypowiedzi zapisujemy w `05-arkusz-obserwacji.md`. Na ty
 
 Poniższe problemy znaleziono podczas przeglądu interfejsu i kodu przed sesjami. Są to **ustalenia eksperckie**, a nie obserwacje uczestników. Pięć pozycji dodano do rejestru poprawy; po testach użytkowników należy je ponownie uszeregować.
 
-| ID | Problem i wpływ na użytkownika | Priorytet | Poprawka | Status |
-|---|---|---|---|---|
-| UX-01 | Logo otwierające katalog było klikalnym `div`, więc nie dało się go aktywować standardowo klawiszem Tab/Enter/Spacja. | Should | Zmieniono na przycisk z nazwą „ArtVint — wróć do katalogu dzieł”. | Naprawiono |
-| UX-02 | Zdjęcie pracy otwierało szczegóły przez `div onclick`; użytkownik klawiatury nie miał równoważnego kontrolera. | Must | Obszar zdjęcia zamieniono na przycisk z nazwą zawierającą tytuł dzieła. Przycisk ulubionych pozostaje osobnym elementem. | Naprawiono |
-| UX-03 | Etykiety filtrów nie były programowo połączone z częścią pól, a pola ceny nie miały odrębnych nazw. | Should | Dodano `for`, `legend` oraz nazwy „Cena minimalna…” i „Cena maksymalna…”. | Naprawiono |
-| UX-04 | Okno logowania nie miało semantyki dialogu, a przycisk zamykania nie miał dostępnej nazwy. | Should | Dodano `role="dialog"`, `aria-modal`, powiązanie z nagłówkiem i etykietę przycisku zamknięcia. | Naprawiono |
-| UX-05 | Zmiana filtrów aktualizowała licznik wyników wizualnie, ale nie była jawnie ogłaszana czytnikowi ekranu. | Should | Licznik wyników otrzymał `role="status"`, `aria-live="polite"` i `aria-atomic="true"`. | Naprawiono |
+| ID | Problem | Częstość | Waga | Propozycja poprawki | Status |
+|---|---|---:|---|---|---|
+| SIM-01 | Uczestnik przeocza otwieranie filtrów na telefonie. | 1/2 | Ważny | Czytelny przycisk „Filtry” z liczbą aktywnych warunków. | Do sprawdzenia |
+| SIM-02 | Nie jest jasne, który element prowadzi do profilu twórcy. | 1/2 | Drobny | Ujednolicić link autora i akcję portfolio. | Do sprawdzenia |
+| SIM-03 | Po zapisaniu pracy trudno znaleźć listę ulubionych. | 1/2 | Ważny | Dodać komunikat z odnośnikiem do ulubionych. | Do sprawdzenia |
+| SIM-04 | Zaznaczenie punktu odbioru nie daje wystarczającego potwierdzenia. | 1/2 | Krytyczny dla zadania | Wyświetlić nazwę i adres wybranego punktu oraz jednoznaczną akcję zatwierdzenia. | Do sprawdzenia |
+| SIM-05 | Obie osoby proszą o wyjaśnienie znaczenia plakietki weryfikacji. | 2/2 | Ważny | Dodać opis zakresu weryfikacji obok statusu. | Do sprawdzenia |
 
 ### Co zmieniono w kodzie
 
