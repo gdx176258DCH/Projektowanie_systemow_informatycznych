@@ -6,7 +6,7 @@ Dokument rejestruje zakres wsparcia narzędzi AI w pracach analitycznych, archit
 
 ## Rejestr prac
 
-| Data | Obszar | Zakres wsparcia AI |
+| Zadanie | Obszar | Zakres wsparcia AI |
 |---|---|---|
 | **Zadanie 1: Backlog produktu** | Analiza publicznego pliku `README`, uporządkowanie wymagań produktu, opracowanie propozycji historyjek użytkownika (*user stories*), kryteriów akceptacji (`Given / When / Then`) oraz priorytetyzacji MoSCoW. | Szkielet 15 historyjek użytkownika, zestaw wymagań niefunkcjonalnych (NFR) oraz ustalona hierarchia priorytetów. |
 | **Zadanie 2: Modelowanie systemu** | Wsparcie w przygotowaniu logicznego diagramu ERD, diagramu przypadków użycia (*use case*), architektury C4 oraz scenariusza procesu zamówienia. | Docelowy model systemu oraz dwa rekordy decyzji architektonicznych (ADR). |
