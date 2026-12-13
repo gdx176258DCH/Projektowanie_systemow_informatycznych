@@ -205,36 +205,7 @@ Poniższe pozycje można przekazać autorom SafeSpot jako osobne GitHub Issues. 
 
 ---
 
-## 5. Przekazanie raportu i omówienie z autorami
-
-### Pytania do omówienia
-
-1. W jaki sposób aplikacja uzyskuje i przechowuje `installId` oraz jak wiąże go z dokumentem `watches`?
-2. Jak Firebase Anonymous Auth będzie inicjalizowane przy pierwszym uruchomieniu i co stanie się po ponownej instalacji aplikacji?
-3. Czy dokument `watches` jest potrzebny po wyłączeniu obserwacji? Jak zostanie zapewnione jego bezpieczne usunięcie?
-4. Jakie dane lokalizacyjne i tokeny są przesyłane do Firebase, w jakim celu i przez jaki okres są przechowywane?
-5. Jak autorzy zweryfikują, że wariant release nie zawiera debugowego dostawcy App Check i działa po włączeniu R8?
-
----
-
-## 6. Status poprawek
-
-Na podstawie dostarczonego audytu można wskazać zalecane poprawki, ale nie można potwierdzić ich wdrożenia. Statusy należy zaktualizować po otrzymaniu odpowiedzi autorów SafeSpot lub po sprawdzeniu ich repozytorium.
-
-| ID | Status na podstawie przekazanego materiału | Dowód wymagany do zamknięcia |
-|---|---|---|
-| AUD-01 | **Do naprawy / potwierdzenia** | Zmiana reguł Firestore, wdrożenie Anonymous Auth i testy reguł. |
-| AUD-02 | **Do naprawy / potwierdzenia** | Zmiana konfiguracji Gradle i inspekcja wariantu release. |
-| AUD-03 | **Do naprawy / potwierdzenia** | Zmiana manifestu i test zachowania kopii/odtwarzania danych. |
-| AUD-04 | **Do naprawy / potwierdzenia** | Konfiguracja R8 i pomyślne testy release. |
-| AUD-05 | **Do naprawy / potwierdzenia** | Ekran/odnośnik prywatności, usuwanie dokumentu i testy reguł. |
-| AUD-06 | **Do naprawy / potwierdzenia** | Lockfile, plik licencji i atrybucja mapy. |
-| AUD-07 | **Do naprawy / potwierdzenia** | Usunięcie lub wykorzystanie wskazanych zasobów. |
-| AUD-08 | **Do naprawy / potwierdzenia** | Wspólne źródło stałych i kanału powiadomień oraz testy regresyjne. |
-
----
-
-## 7. Wnioski końcowe
+## 5. Wnioski końcowe
 
 Audyt SafeSpot wskazuje na dojrzałe MVP z dobrymi praktykami w obszarze architektury, walidacji danych i ochrony sekretów. Najważniejszy problem dotyczy jednak kontroli dostępu do dokumentów `watches`. Ponieważ identyfikator instalacji jest powiązany z publicznymi identyfikatorami zgłoszeń, samo sprawdzenie formatu `installId` nie zapewnia kontroli własności dokumentu.
 
