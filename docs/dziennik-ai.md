@@ -1,4 +1,4 @@
-# Dziennik wykorzystania AI — ArtVint
+# Dziennik wykorzystania AI - ArtVint
 
 Dokument rejestruje zakres wsparcia narzędzi AI w pracach analitycznych, architektonicznych, audytowych oraz badawczych, wraz ze wskazaniem artefaktów zweryfikowanych i przyjętych przez zespół.
 
