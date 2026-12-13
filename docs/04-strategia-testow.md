@@ -110,19 +110,3 @@ test('katalog zwraca wyniki', () => {
 W lokalnej kopii projektu uruchomiono `npm test` na Node.js **v22.16.0**. Wynik końcowy po poprawieniu testów: **20 testów zaliczonych, 0 niezaliczonych**. Wśród nich są testy demonstracyjnych danych, narzędzi bezpieczeństwa, US-01, US-02, US-03, US-05, izolacji czatu i ciasteczek sesyjnych.
 
 To jest wynik lokalnego uruchomienia. Zielony build zdalnego GitHub Actions można potwierdzić dopiero po wypchnięciu workflow i zmian na GitHub.
-
-# Przegląd testu wygenerowanego przez AI
-
-## Test odrzucony
-Poniższy test wygenerowany przez AI został odrzucony
-
-```js
-test('katalog zwraca wyniki', () => {
-  const result = filterArtworkItems(artworks, { query: 'wazon' });
-  assert.ok(Array.isArray(result));
-});
-```
-
-Asercja sprawdza wyłącznie, czy funkcja zwraca tablicę. Pusta tablica, niepasujące oferty i poprawne wyniki spełniają ten sam warunek. Test nie sprawdza kryterium z US-01: kategorii, frazy w tytule/opisie ani dostępności pracy.
-
-Zamiast tego, w `security-utils.test.mjs` dodano test US-01 z czterema rekordami: pracą pasującą tytułem, pracą pasującą opisem, pracą sprzedaną i pracą z innej kategorii. Test porównuje dokładne identyfikatory wyników. Obejmuje zatem również dwa negatywne przypadki.
